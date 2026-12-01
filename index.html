@@ -85,15 +85,15 @@
 
       <div class="space-y-1 relative">
         <span class="inline-block bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1 rounded-full tracking-wider">🎉 累積答對達標獎勵</span>
-        <h3 class="text-2xl font-black text-slate-800 pt-1">恭喜獲得新寶物！</h3>
+        <h3 class="text-2xl font-black text-slate-800 pt-1">恭喜獲得新柯基寶物！</h3>
       </div>
 
       <div id="unlocked-treasures-showcase" class="flex flex-wrap justify-center gap-3 py-2 relative"></div>
 
-      <p class="text-sm text-slate-500 relative">已自動收進您的「本月寶物區」，繼續刷題收集全套 12 款吧！</p>
+      <p class="text-sm text-slate-500 relative">已自動收進您的「本月寶物區」，繼續刷題收集全套 12 款可愛柯基吧！</p>
 
       <button onclick="closeTreasureModal()" class="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold py-3.5 rounded-2xl shadow-lg transition-all text-base relative">
-        太棒了，收下寶物！ ✨
+        太棒了，收下柯基！ 🐶✨
       </button>
     </div>
   </div>
@@ -186,7 +186,7 @@
       <section class="bg-white p-6 rounded-3xl shadow-sm border border-brand-200 no-print space-y-4">
         <div class="flex justify-between items-center border-b border-slate-100 pb-3">
           <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-            <span>🔥 [練功日記] 戰力與寶物面板</span>
+            <span>🔥 [練功日記] 戰力與柯基寶物面板</span>
           </h3>
           <span id="diary-month-badge" class="bg-brand-100 text-brand-700 text-sm px-3 py-1 rounded-full font-bold">本月紀錄</span>
         </div>
@@ -198,9 +198,9 @@
           </div>
 
           <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200">
-            <div class="text-xs text-amber-700 font-semibold uppercase">目前寶物解鎖進度</div>
-            <div id="diary-level-badge" class="text-xl font-black text-amber-800 mt-1">🎁 累積 0 題</div>
-            <div class="text-[11px] text-amber-600 mt-1 font-medium">累積答對滿 50 題隨機解鎖第一樣寶物（累進解鎖 12 款貓咪與貓用品）</div>
+            <div class="text-xs text-amber-700 font-semibold uppercase">目前柯基寶物解鎖進度</div>
+            <div id="diary-level-badge" class="text-xl font-black text-amber-800 mt-1">🐶 累積 0 題</div>
+            <div class="text-[11px] text-amber-600 mt-1 font-medium">累積答對滿 50 題隨機解鎖第一款柯基（累進解鎖 12 款可愛柯基）</div>
           </div>
         </div>
 
@@ -209,12 +209,12 @@
           <div class="text-xs font-semibold text-slate-600 mb-2 uppercase tracking-wider">📋 今日練功自動紀錄 (每天 00:00 重置)：</div>
           <div class="space-y-2 text-sm">
             <div id="sys-box-1" class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 transition-colors">
-              <div id="sys-icon-1" class="w-7 h-7 flex items-center justify-center rounded-lg bg-slate-200 text-slate-500 font-bold text-sm">🐱</div>
+              <div id="sys-icon-1" class="w-7 h-7 flex items-center justify-center rounded-lg bg-slate-200 text-slate-500 font-bold text-sm">🐶</div>
               <span id="sys-text-1" class="font-medium text-slate-500">完成至少 1 次線上刷題或練習 (未完成)</span>
             </div>
             <div id="sys-box-2" class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 transition-colors">
-              <div id="sys-icon-2" class="w-7 h-7 flex items-center justify-center rounded-lg bg-slate-200 text-slate-500 font-bold text-sm">🐱</div>
-              <span id="sys-text-2" class="font-medium text-slate-500">本月累積答對達 50 題隨機解鎖寶物 (進行中)</span>
+              <div id="sys-icon-2" class="w-7 h-7 flex items-center justify-center rounded-lg bg-slate-200 text-slate-500 font-bold text-sm">🐶</div>
+              <span id="sys-text-2" class="font-medium text-slate-500">本月累積答對達 50 題隨機解鎖柯基寶物 (進行中)</span>
             </div>
           </div>
         </div>
@@ -223,10 +223,10 @@
         <div class="pt-4 border-t border-slate-100 space-y-4">
           <div>
             <h4 class="text-sm font-bold text-slate-800 mb-2 flex items-center justify-between">
-              <span>🐱 本月寶物區 (每滿 50 題隨機解鎖 1 款，共 12 款)</span>
+              <span>🐶 本月寶物區 (每滿 50 題隨機解鎖 1 款，共 12 款可愛柯基)</span>
               <span id="month-treasure-count" class="text-xs text-brand-600 font-normal">已收集 0 / 12</span>
             </h4>
-            <div id="month-treasure-grid" class="grid grid-cols-4 sm:grid-cols-6 gap-2"></div>
+            <div id="month-treasure-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5"></div>
           </div>
 
           <div class="pt-2">
@@ -234,7 +234,7 @@
               <span>🏆 年度榮譽殿堂 (跨月永久收藏)</span>
               <span id="year-treasure-count" class="text-xs text-amber-600 font-normal">年度總收藏: 0</span>
             </h4>
-            <div id="year-treasure-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+            <div id="year-treasure-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
           </div>
         </div>
       </section>
@@ -392,19 +392,20 @@
     const GOOGLE_SHEET_URL = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=out:json`;
     const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwL8Gi_79mpUfFf3pNmYuWM3eJTHdJmBC8u10baGLBFJmzIZPetfqHAuZuuMv5FpAbz/exec';
 
+    // 12 款柯基犬類可愛圖像寶物
     const TREASURES = [
-      { id: 1, name: "高級貓草罐", icon: "🌿", type: "用品" },
-      { id: 2, name: "肉泥條", icon: "🐟", type: "用品" },
-      { id: 3, name: "逗貓羽毛棒", icon: "🪄", type: "玩具" },
-      { id: 4, name: "貓跳台", icon: "🗼", type: "用品" },
-      { id: 5, name: "三色布朗尼貓", icon: "🐱", type: "貓咪" },
-      { id: 6, name: "橘貓大胖", icon: "🍊", type: "貓咪" },
-      { id: 7, name: "白襪小黑貓", icon: "🐈‍⬛", type: "貓咪" },
-      { id: 8, name: "自動滾球玩具", icon: "🎾", type: "玩具" },
-      { id: 9, name: "溫馨貓窩", icon: "🏠", type: "用品" },
-      { id: 10, name: "布偶三花貓", icon: "🐾", type: "貓咪" },
-      { id: 11, name: "小步舞曲短腿貓", icon: "🐈", type: "貓咪" },
-      { id: 12, name: "金皇冠尊爵貓", icon: "👑", type: "貓咪" }
+      { id: 1, name: "吐司柯基", icon: "🍞🐶", type: "柯基" },
+      { id: 2, name: "蜜桃小屁屁柯基", icon: "🍑🐕", type: "柯基" },
+      { id: 3, name: "肉肉腿小短柯", icon: "🐾🐶", type: "柯基" },
+      { id: 4, name: "太陽花柯基", icon: "🌻🐕", type: "柯基" },
+      { id: 5, name: "草莓奶昔柯基", icon: "🍓🐶", type: "柯基" },
+      { id: 6, name: "睡覺捲捲柯基", icon: "💤🐕", type: "柯基" },
+      { id: 7, name: "圍巾暖暖柯基", icon: "🧣🐶", type: "柯基" },
+      { id: 8, name: "飛耳奔跑柯基", icon: "🍃🐕", type: "柯基" },
+      { id: 9, name: "甜甜圈柯基", icon: "🍩🐶", type: "柯基" },
+      { id: 10, name: "星星眼柯基", icon: "✨🐕", type: "柯基" },
+      { id: 11, name: "抹茶糰子柯基", icon: "🍡🐶", type: "柯基" },
+      { id: 12, name: "皇冠柯基王子", icon: "👑🐕", type: "柯基" }
     ];
 
     const QUICK_ZH_DICT = {
@@ -1088,7 +1089,7 @@
         if (savedTreasuresState.unlockedList && savedTreasuresState.unlockedList.length > 0) {
           if (!savedTreasuresState.yearlyTrophies) savedTreasuresState.yearlyTrophies = [];
           savedTreasuresState.yearlyTrophies.push({
-            title: `${savedTreasuresState.yearMonth} 榮譽收藏`,
+            title: `${savedTreasuresState.yearMonth} 柯基榮譽收藏`,
             items: [...savedTreasuresState.unlockedList]
           });
         }
@@ -1122,7 +1123,7 @@
       document.getElementById('diary-correct-unique').innerText = `${totalCorrectCount} 題`;
 
       const targetUnlockedCount = Math.min(Math.floor(monthCorrectCount / 50), 12);
-      document.getElementById('diary-level-badge').innerText = `🎁 本月累積答對 ${monthCorrectCount} 題`;
+      document.getElementById('diary-level-badge').innerText = `🐶 本月累積答對 ${monthCorrectCount} 題`;
 
       if (!savedTreasuresState.unlockedList) savedTreasuresState.unlockedList = [];
       let newlyUnlocked = [];
@@ -1151,13 +1152,13 @@
       if (hasPracticedToday) {
         box1.className = "flex items-center gap-3 p-3 rounded-xl bg-pink-50 border border-pink-200 transition-colors";
         icon1.className = "w-7 h-7 flex items-center justify-center rounded-lg bg-pink-200 text-pink-700 font-bold text-sm shadow-sm";
-        icon1.innerText = "🐱✅";
+        icon1.innerText = "🐶✅";
         t1.className = "font-medium text-pink-700";
         t1.innerText = `今日 (${todayShort}) 已完成線上刷題練習 (已達成 ✅，明天自動重置)`;
       } else {
         box1.className = "flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 transition-colors";
         icon1.className = "w-7 h-7 flex items-center justify-center rounded-lg bg-slate-200 text-slate-500 font-bold text-sm";
-        icon1.innerText = "🐱";
+        icon1.innerText = "🐶";
         t1.className = "font-medium text-slate-500";
         t1.innerText = `今日 (${todayShort}) 完成至少 1 次線上刷題或練習 (尚未完成)`;
       }
@@ -1170,15 +1171,15 @@
       if (targetUnlockedCount > 0) {
         box2.className = "flex items-center gap-3 p-3 rounded-xl bg-pink-50 border border-pink-200 transition-colors";
         icon2.className = "w-7 h-7 flex items-center justify-center rounded-lg bg-pink-200 text-pink-700 font-bold text-sm shadow-sm";
-        icon2.innerText = "🐱✅";
+        icon2.innerText = "🐶✅";
         t2.className = "font-medium text-pink-700";
-        t2.innerText = `本月已成功解鎖 ${targetUnlockedCount} 款隨機寶物！(距離下一款還需答對 ${nextTarget - monthCorrectCount} 題)`;
+        t2.innerText = `本月已成功解鎖 ${targetUnlockedCount} 款隨機柯基寶物！(距離下一款還需答對 ${nextTarget - monthCorrectCount} 題)`;
       } else {
         box2.className = "flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 transition-colors";
         icon2.className = "w-7 h-7 flex items-center justify-center rounded-lg bg-slate-200 text-slate-500 font-bold text-sm";
-        icon2.innerText = "🐱";
+        icon2.innerText = "🐶";
         t2.className = "font-medium text-slate-500";
-        t2.innerText = `本月已答對 ${monthCorrectCount} 題 / 滿 50 題隨機解鎖第一款寶物 (還差 ${50 - (monthCorrectCount % 50)} 題)`;
+        t2.innerText = `本月已答對 ${monthCorrectCount} 題 / 滿 50 題隨機解鎖第一款柯基 (還差 ${50 - (monthCorrectCount % 50)} 題)`;
       }
 
       renderTreasuresUI(savedTreasuresState);
@@ -1190,10 +1191,10 @@
 
       newItems.forEach(item => {
         showcase.innerHTML += `
-          <div class="bg-gradient-to-b from-amber-50 to-amber-100 border-2 border-amber-300 rounded-2xl p-5 flex flex-col items-center justify-center shadow-md min-w-[140px] transform transition-transform hover:scale-105">
-            <div class="text-6xl mb-2 animate-bounce">${item.icon}</div>
+          <div class="bg-gradient-to-b from-amber-50 to-amber-100 border-2 border-amber-300 rounded-2xl p-5 flex flex-col items-center justify-center shadow-md min-w-[150px] transform transition-transform hover:scale-105">
+            <div class="text-5xl mb-2 animate-bounce">${item.icon}</div>
             <div class="text-lg font-black text-amber-900">${item.name}</div>
-            <span class="text-xs font-bold text-amber-700 bg-amber-200/70 px-2.5 py-0.5 rounded-full mt-1">${item.type}</span>
+            <span class="text-xs font-bold text-amber-700 bg-amber-200/70 px-2.5 py-0.5 rounded-full mt-1">可愛${item.type}</span>
           </div>
         `;
       });
@@ -1218,19 +1219,19 @@
         const unlockedItem = (state.unlockedList || []).find(item => item.id === t.id);
         const isUnlocked = !!unlockedItem;
         monthGrid.innerHTML += `
-          <div class="p-2.5 rounded-2xl border text-center flex flex-col items-center justify-center ${isUnlocked ? 'bg-amber-50 border-amber-300 shadow-sm' : 'bg-slate-100 border-slate-200 opacity-40 grayscale'}">
-            <span class="text-2xl">${t.icon}</span>
-            <span class="text-[10px] font-bold text-slate-700 mt-1 truncate w-full">${t.name}</span>
-            <span class="text-[9px] ${isUnlocked ? 'text-amber-600 font-bold' : 'text-slate-400'}">${isUnlocked ? '已獲得' : '未解鎖'}</span>
+          <div class="p-3 rounded-2xl border text-center flex flex-col items-center justify-center transition-all ${isUnlocked ? 'bg-amber-50 border-amber-300 shadow-sm' : 'bg-slate-100 border-slate-200 opacity-45 grayscale'}">
+            <span class="text-3xl leading-none">${t.icon}</span>
+            <span class="text-xs font-bold text-slate-700 mt-1.5 truncate w-full">${t.name}</span>
+            <span class="text-[10px] mt-0.5 ${isUnlocked ? 'text-amber-600 font-bold' : 'text-slate-400'}">${isUnlocked ? '已獲得' : '未解鎖'}</span>
           </div>
         `;
       });
 
       const trophies = state.yearlyTrophies || [];
-      document.getElementById('year-treasure-count').innerText = `年度總收藏: ${trophies.reduce((acc, t) => acc + t.items.length, 0)} 件寶物`;
+      document.getElementById('year-treasure-count').innerText = `年度總收藏: ${trophies.reduce((acc, t) => acc + t.items.length, 0)} 款柯基`;
 
       if (trophies.length === 0) {
-        yearGrid.innerHTML = `<div class="col-span-full text-xs text-slate-400 text-center py-2">跨月結算後的寶物將自動永久存入年度榮譽殿堂！</div>`;
+        yearGrid.innerHTML = `<div class="col-span-full text-xs text-slate-400 text-center py-2">跨月結算後的柯基寶物將自動永久存入年度榮譽殿堂！</div>`;
       } else {
         trophies.forEach(trophy => {
           let itemsHtml = trophy.items.map(item => `<span class="text-xl" title="${item.name}">${item.icon}</span>`).join(' ');
