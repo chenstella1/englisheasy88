@@ -1259,18 +1259,111 @@
         const noPrintEls = clone.querySelectorAll('.no-print');
         noPrintEls.forEach(el => el.remove());
 
+        // 將每個題目的選項 (A)(B)(C)(D) 整合到同一列顯示
+        const optionRows = clone.querySelectorAll('.options-row');
+        optionRows.forEach(row => {
+          const optItems = Array.from(row.children)
+            .map(el => el.textContent.replace(/\s+/g, ' ').trim())
+            .filter(Boolean);
+          if (optItems.length > 0) {
+            const p = document.createElement('p');
+            p.className = 'word-options-inline';
+            p.innerHTML = optItems.map(txt => escapeHtmlText(txt)).join('&emsp;&emsp;');
+            row.parentNode.replaceChild(p, row);
+          }
+        });
+
         const htmlContent = `
-          <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+          <html xmlns:v="urn:schemas-microsoft-com:vml"
+                xmlns:o="urn:schemas-microsoft-com:office:office"
+                xmlns:w="urn:schemas-microsoft-com:office:word"
+                xmlns="http://www.w3.org/TR/REC-html40">
           <head>
             <meta charset="utf-8">
             <title>${fileNamePrefix}</title>
+            <!--[if gte mso 9]>
+            <xml>
+              <w:WordDocument>
+                <w:View>Print</w:View>
+                <w:Zoom>100</w:Zoom>
+                <w:DoNotOptimizeForBrowser/>
+              </w:WordDocument>
+            </xml>
+            <![endif]-->
             <style>
-              body { font-family: 'DFKai-SB', 'BiauKai', 'Microsoft JhengHei', sans-serif; font-size: 16pt; line-height: 1.8; color: #000000; }
-              div { margin-bottom: 12px; }
+              @page Section1 {
+                size: 21cm 29.7cm;
+                margin: 2cm 2cm 2cm 2cm;
+                mso-header-margin: 1.2cm;
+                mso-footer-margin: 1.2cm;
+                mso-header: h1;
+              }
+              div.Section1 { page: Section1; }
+              body {
+                font-family: 'DFKai-SB', 'BiauKai', 'Microsoft JhengHei', sans-serif;
+                font-size: 14pt;
+                line-height: 1.7;
+                color: #000000;
+              }
+              div { margin-bottom: 10px; }
+              p.word-options-inline {
+                margin: 4pt 0 10pt 18pt;
+                line-height: 1.6;
+              }
+              table.hdr-footer-tbl {
+                margin: 0in 0in 0in 900in;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+              }
             </style>
           </head>
           <body>
-            ${clone.innerHTML}
+            <div class="Section1">
+              ${clone.innerHTML}
+            </div>
+            <table class="hdr-footer-tbl" border="0" cellspacing="0" cellpadding="0">
+              <tr>
+                <td>
+                  <div style="mso-element:header" id="h1">
+                    <p class="MsoHeader" align="center" style="text-align:center;">
+                      <!--[if gte vml 1]>
+                      <v:shapetype id="_x0000_t136" coordsize="21600,21600" o:spt="136" adj="10800" path="m@7,l@8,m@5,21600l@6,21600e">
+                        <v:formulas>
+                          <v:f eqn="sum #0 0 10800"/>
+                          <v:f eqn="prod #0 2 1"/>
+                          <v:f eqn="sum 21600 0 @1"/>
+                          <v:f eqn="sum 0 0 @2"/>
+                          <v:f eqn="sum 21600 0 @3"/>
+                          <v:f eqn="if @0 @3 0"/>
+                          <v:f eqn="if @0 21600 @1"/>
+                          <v:f eqn="if @0 0 @2"/>
+                          <v:f eqn="if @0 @4 21600"/>
+                          <v:f eqn="mid @5 @6"/>
+                          <v:f eqn="mid @8 @5"/>
+                          <v:f eqn="mid @7 @8"/>
+                          <v:f eqn="mid @6 @7"/>
+                          <v:f eqn="sum @6 0 @5"/>
+                        </v:formulas>
+                        <v:path textpathok="t" o:connecttype="custom" o:connectlocs="@9,0;@10,10800;@11,21600;@12,10800" o:connectangles="270,180,90,0"/>
+                        <v:textpath on="t" fitshape="t"/>
+                        <v:handles>
+                          <v:h position="#0,bottomRight" xrange="6629,14971"/>
+                        </v:handles>
+                        <o:lock v:ext="edit" text="t" shapetype="t"/>
+                      </v:shapetype>
+                      <v:shape id="PowerPlusWaterMarkObject" o:spid="_x0000_s2049" type="#_x0000_t136"
+                        style="position:absolute;margin-left:0;margin-top:0;width:440pt;height:110pt;rotation:315;z-index:-251654144;mso-position-horizontal:center;mso-position-horizontal-relative:margin;mso-position-vertical:center;mso-position-vertical-relative:margin"
+                        o:allowincell="f" fillcolor="#d8d8d8" stroked="f">
+                        <v:fill opacity=".5"/>
+                        <v:textpath style="font-family:'Microsoft JhengHei';font-size:1pt" string="優華數位英文"/>
+                      </v:shape>
+                      <![endif]-->
+                    </p>
+                  </div>
+                </td>
+              </tr>
+            </table>
           </body>
           </html>
         `;
@@ -2077,7 +2170,7 @@
             subsHtml += `
               <div class="space-y-1.5 p-4 rounded-xl bg-slate-50 border border-slate-200">
                 <div class="font-bold text-slate-900">${unitIdx + 1}-${subIdx + 1}. ${makeWordsClickable(sq.questionText)}</div>
-                <div class="pl-4 space-y-1">${optsHtml}</div>
+                <div class="pl-4 space-y-1 options-row">${optsHtml}</div>
               </div>
             `;
           });
@@ -2103,7 +2196,7 @@
           html += `
             <div class="space-y-2 card-box p-4 rounded-xl border border-slate-100">
               <div class="font-bold text-slate-900">${unitIdx + 1}. ${makeWordsClickable(q.questionText)}</div>
-              <div class="pl-4 space-y-1">${optsHtml}</div>
+              <div class="pl-4 space-y-1 options-row">${optsHtml}</div>
             </div>
           `;
         }
@@ -2160,7 +2253,7 @@
               <span class="text-xs font-bold text-red-600 uppercase">錯題 #${idx + 1} (${escapeHtmlText(w.subject ? w.subject + ' · ' : '')}${escapeHtmlText(w.grade || '綜合')} - ${escapeHtmlText(w.unit || '複習')})</span>
             </div>
             <div class="text-base font-bold text-slate-900">${makeWordsClickable(w.questionText)}</div>
-            <div class="pl-4 space-y-1">${optsHtml}</div>
+            <div class="pl-4 space-y-1 options-row">${optsHtml}</div>
             <div class="p-3 bg-white rounded-xl border border-slate-200 mt-2 text-sm">
               <span class="font-bold text-brand-700">正確答案：[ ${escapeHtmlText(w.answer)} ]</span>
               <div class="text-slate-600 mt-1">{{解析}} ${makeWordsClickable(w.explanation || '無提供解析')}</div>
