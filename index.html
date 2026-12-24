@@ -24,10 +24,7 @@
     }
   </script>
   <style>
-    body {
-      font-size: 18px !important;
-      line-height: 2 !important;
-    }
+    body { font-size: 18px !important; line-height: 2 !important; }
     @media print {
       .no-print { display: none !important; }
       .print-only { display: block !important; }
@@ -35,20 +32,9 @@
       .card-box { border: 1px solid #ccc !important; box-shadow: none !important; margin-bottom: 20px !important; break-inside: avoid; }
       .page-break { page-break-before: always; }
     }
-    .lookup-word {
-      border-bottom: 1px dashed #059669;
-      cursor: pointer;
-      color: #047857;
-      font-weight: 600;
-      padding: 0 1px;
-      border-radius: 3px;
-    }
-    .lookup-word:hover {
-      background-color: #dcfce7;
-    }
-    .article-content {
-      white-space: pre-line;
-    }
+    .lookup-word { border-bottom: 1px dashed #059669; cursor: pointer; color: #047857; font-weight: 600; padding: 0 1px; border-radius: 3px; }
+    .lookup-word:hover { background-color: #dcfce7; }
+    .article-content { white-space: pre-line; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col font-sans">
@@ -80,18 +66,12 @@
   <!-- 寶物解鎖恭喜彈窗 (Modal) -->
   <div id="treasure-unlock-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden no-print">
     <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-8 border-4 border-amber-300 text-center space-y-5 relative overflow-hidden">
-      <div class="absolute -top-12 -right-12 w-32 h-32 bg-amber-200/40 rounded-full blur-2xl pointer-events-none"></div>
-      <div class="absolute -bottom-12 -left-12 w-32 h-32 bg-brand-200/40 rounded-full blur-2xl pointer-events-none"></div>
-
       <div class="space-y-1 relative">
         <span class="inline-block bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1 rounded-full tracking-wider">🎉 累積答對達標獎勵</span>
         <h3 class="text-2xl font-black text-slate-800 pt-1">恭喜獲得新柯基寶物！</h3>
       </div>
-
       <div id="unlocked-treasures-showcase" class="flex flex-wrap justify-center gap-3 py-2 relative"></div>
-
       <p class="text-sm text-slate-500 relative">已自動收進您的「本月寶物區」，繼續刷題收集全套 12 款可愛柯基吧！</p>
-
       <button onclick="closeTreasureModal()" class="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold py-3.5 rounded-2xl shadow-lg transition-all text-base relative">
         太棒了，收下柯基！ 🐶✨
       </button>
@@ -119,7 +99,7 @@
   <!-- 主要內容區 -->
   <main class="max-w-4xl mx-auto px-4 py-8 flex-grow w-full">
 
-    <!-- 管理者介面 (Admin Dashboard) -->
+    <!-- 管理者介面 -->
     <div id="tab-admin" class="hidden space-y-6">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="bg-white p-7 rounded-3xl shadow-sm border border-slate-200 text-center space-y-3 flex flex-col justify-between">
@@ -134,7 +114,6 @@
             </a>
           </div>
         </div>
-
         <div class="bg-white p-7 rounded-3xl shadow-sm border-2 border-amber-300 text-center space-y-3 flex flex-col justify-between">
           <div class="space-y-3">
             <div class="text-4xl">🔤</div>
@@ -150,7 +129,7 @@
       </div>
     </div>
 
-    <!-- 學生側：錯題本按鈕區 -->
+    <!-- 錯題本按鈕區 -->
     <div id="wrong-btn-banner" class="mb-6 no-print">
       <button onclick="switchTab('wrong-notebook')" class="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold py-4 px-6 rounded-2xl shadow-md transition-all flex items-center justify-between text-lg">
         <div class="flex items-center gap-3">
@@ -163,30 +142,22 @@
 
     <!-- 頁籤一：測驗與出題主頁 -->
     <div id="tab-quiz" class="space-y-6">
-
-      <!-- [練功日記] 動力面板與自動 Checklist -->
       <section class="bg-white p-6 rounded-3xl shadow-sm border border-brand-200 no-print space-y-4">
         <div class="flex justify-between items-center border-b border-slate-100 pb-3">
-          <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-            <span>🔥 [練功日記] 戰力與柯基寶物面板</span>
-          </h3>
+          <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2"><span>🔥 [練功日記] 戰力與柯基寶物面板</span></h3>
           <span id="diary-month-badge" class="bg-brand-100 text-brand-700 text-sm px-3 py-1 rounded-full font-bold">本月紀錄</span>
         </div>
-
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
             <div class="text-xs text-slate-500 font-semibold uppercase">歷史總答對題數 (累積不歸零)</div>
             <div id="diary-correct-unique" class="text-2xl font-black text-brand-700 mt-1">0 題</div>
           </div>
-
           <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200">
             <div class="text-xs text-amber-700 font-semibold uppercase">目前柯基寶物解鎖進度</div>
             <div id="diary-level-badge" class="text-xl font-black text-amber-800 mt-1">🐶 累積 0 題</div>
             <div class="text-[11px] text-amber-600 mt-1 font-medium">累積答對滿 50 題隨機解鎖第一款柯基（累進解鎖 12 款可愛柯基）</div>
           </div>
         </div>
-
-        <!-- 系統自動化記錄 Checklist (每日 00:00 歸零) -->
         <div class="pt-2">
           <div class="text-xs font-semibold text-slate-600 mb-2 uppercase tracking-wider">📋 今日練功自動紀錄 (每天 00:00 重置)：</div>
           <div class="space-y-2 text-sm">
@@ -200,8 +171,6 @@
             </div>
           </div>
         </div>
-
-        <!-- 本月寶物區與年度榮譽殿堂 -->
         <div class="pt-4 border-t border-slate-100 space-y-4">
           <div>
             <h4 class="text-sm font-bold text-slate-800 mb-2 flex items-center justify-between">
@@ -210,7 +179,6 @@
             </h4>
             <div id="month-treasure-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5"></div>
           </div>
-
           <div class="pt-2">
             <h4 class="text-sm font-bold text-slate-800 mb-2 flex items-center justify-between">
               <span>🏆 年度榮譽殿堂 (跨月永久收藏)</span>
@@ -221,7 +189,6 @@
         </div>
       </section>
 
-      <!-- 條件設定面板 -->
       <section class="bg-white p-7 rounded-3xl shadow-sm border border-slate-200 no-print">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
           <h2 class="text-lg font-bold text-slate-800 border-l-4 border-brand-500 pl-3 flex items-center gap-3">
@@ -235,27 +202,24 @@
             <label class="block text-sm font-semibold text-slate-600 uppercase tracking-wider mb-2.5">1. 選擇科目</label>
             <div id="subject-radioes" class="flex flex-wrap gap-2.5 text-sm"></div>
           </div>
-
           <div class="md:col-span-6 border-r border-slate-100 pr-0 md:pr-4">
             <label class="block text-sm font-semibold text-slate-600 uppercase tracking-wider mb-2.5"><span id="grade-label-num">2</span>. 選擇年級</label>
             <div id="grade-radioes" class="grid grid-cols-2 gap-2.5 text-sm">
               <span class="text-slate-400 text-xs">正在載入年級選項...</span>
             </div>
           </div>
-
           <div class="md:col-span-6 pr-0">
             <div class="flex items-center justify-between mb-2.5">
               <label class="block text-sm font-semibold text-slate-600 uppercase tracking-wider"><span id="unit-label-num">3</span>. 學習類別 (可複選多個)</label>
               <div class="space-x-1">
-                <button type="button" onclick="toggleAllCategories(true)" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-medium transition-colors">全選</button>
-                <button type="button" onclick="toggleAllCategories(false)" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-medium transition-colors">清除</button>
+                <button type="button" onclick="toggleAllCategories(true)" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-medium">全選</button>
+                <button type="button" onclick="toggleAllCategories(false)" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-medium">清除</button>
               </div>
             </div>
             <div id="category-checkboxes" class="space-y-2 text-sm max-h-48 overflow-y-auto pr-1">
               <span class="text-slate-400 text-xs">請先選擇年級</span>
             </div>
           </div>
-
           <div class="md:col-span-12 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-4">
             <label class="block text-sm font-semibold text-slate-600 uppercase tracking-wider">目標題數 (1 個題組算 1 題，子題依序出題)：</label>
             <input type="number" id="question-count" value="10" min="1" max="100" class="w-32 border-slate-200 rounded-xl text-base p-2.5 border font-medium">
@@ -273,30 +237,23 @@
         </div>
       </section>
 
-      <!-- 狀態提示 -->
       <div id="status-msg" class="p-4 rounded-2xl text-base border hidden no-print"></div>
-
-      <!-- 測驗與試卷展示區 -->
       <section id="quiz-container" class="space-y-5"></section>
 
-      <!-- 線上測驗完成結算提示區 -->
       <div id="quiz-finish-actions" class="hidden bg-white p-8 rounded-3xl shadow-sm border border-slate-200 text-center space-y-4 no-print">
         <div class="text-4xl">🎉</div>
         <h3 class="text-2xl font-bold text-slate-800">本次練習已全部完成！</h3>
         <div id="quiz-score-summary" class="text-lg font-bold text-brand-700 bg-brand-50 p-4 rounded-2xl border border-brand-200 inline-block"></div>
-        <p class="text-sm text-slate-500">成績與錯題已自動同步上傳至您的雲端成績表格（即使清除雲端紀錄，本機仍會保留當日、當週、當月與上月紀錄）。</p>
         <div>
           <button onclick="switchTab('wrong-notebook')" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-6 py-3 rounded-xl shadow">前往錯題本再次練習 📚</button>
         </div>
       </div>
 
-      <!-- 試卷列印與匯出檔案控制按鈕區 -->
       <div id="print-actions" class="hidden flex flex-wrap gap-3 justify-end no-print">
         <button onclick="exportToWord('quiz-container', '英文試卷與解答')" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl text-base font-bold shadow">📄 下載 Word 試卷</button>
         <button onclick="exportToJPG('quiz-container', '英文試卷與解答')" class="bg-brand-600 hover:bg-brand-700 text-white px-5 py-2.5 rounded-xl text-base font-bold shadow">📷 下載 JPG 試卷</button>
         <button onclick="window.print()" class="bg-slate-700 hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl text-base font-bold shadow">🖨️ 直接列印</button>
       </div>
-
     </div>
 
     <!-- 頁籤二：錯題本 -->
@@ -315,7 +272,6 @@
           <button onclick="clearWrongQuestions()" class="bg-red-50 text-red-600 hover:bg-red-100 text-sm font-bold px-4 py-2.5 rounded-xl border border-red-200">清空</button>
         </div>
       </div>
-
       <div id="wrong-list-container" class="space-y-5"></div>
     </div>
 
@@ -326,14 +282,10 @@
           <h2 class="text-xl font-bold text-slate-800">📖 我的單字庫</h2>
           <p class="text-sm text-slate-500 mt-1">你在測驗中點擊查詢並加入的生字會儲存於此，可聽發音或刪除。</p>
         </div>
-        <div>
-          <button onclick="switchTab('quiz')" class="bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-bold px-4 py-2.5 rounded-xl">返回主頁測驗</button>
-        </div>
+        <div><button onclick="switchTab('quiz')" class="bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-bold px-4 py-2.5 rounded-xl">返回主頁測驗</button></div>
       </div>
-
       <div id="vocab-list-container" class="space-y-4"></div>
     </div>
-
   </main>
 
   <!-- 單字即時查詢面板 -->
@@ -341,7 +293,7 @@
     <div class="flex justify-between items-center">
       <div class="flex items-center gap-2">
         <span id="panel-word" class="text-2xl font-black text-brand-700">Word</span>
-        <button onclick="speakActiveWord()" class="p-2 bg-brand-100 hover:bg-brand-200 text-brand-700 rounded-full text-xs font-bold transition-colors" title="播放發音">🔊 發音</button>
+        <button onclick="speakActiveWord()" class="p-2 bg-brand-100 hover:bg-brand-200 text-brand-700 rounded-full text-xs font-bold">🔊 發音</button>
       </div>
       <button onclick="closeVocabPanel()" class="text-slate-400 hover:text-slate-600 font-bold text-base px-2">✕</button>
     </div>
@@ -350,8 +302,8 @@
       <div id="panel-definition" class="text-slate-900 font-bold text-base">查詢中...</div>
     </div>
     <div class="flex gap-2 pt-1">
-      <button onclick="confirmAddVocab()" class="flex-1 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold py-2.5 rounded-xl shadow transition-colors">⭐ 加入我的單字庫</button>
-      <button onclick="closeVocabPanel()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold px-4 py-2.5 rounded-xl transition-colors">關閉</button>
+      <button onclick="confirmAddVocab()" class="flex-1 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold py-2.5 rounded-xl shadow">⭐ 加入我的單字庫</button>
+      <button onclick="closeVocabPanel()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold px-4 py-2.5 rounded-xl">關閉</button>
     </div>
   </div>
 
@@ -375,16 +327,7 @@
       { id: 12, name: "皇冠柯基王子", icon: "👑🐕", type: "柯基" }
     ];
 
-    const QUICK_ZH_DICT = {
-      "abandon": "v. 放棄；遺棄", "ability": "n. 能力；才能", "accept": "v. 接受；承認",
-      "achieve": "v. 達成；完成", "adventure": "n. 冒險；奇遇", "advice": "n. 建議；忠告",
-      "believe": "v. 相信；認為", "challenge": "n./v. 挑戰", "communicate": "v. 溝通；交流",
-      "environment": "n. 環境", "experience": "n./v. 經驗；經歷", "improve": "v. 改善；進步",
-      "opportunity": "n. 機會", "practice": "n./v. 練習", "understand": "v. 了解；明白"
-    };
-
     const zhLookupCache = new Map();
-
     let currentUser = null;
     let sessionLoginTime = '';
     let rawQuestions = [];
@@ -400,25 +343,18 @@
     const STUDENT_PASS = '1155665';
 
     function normalizeInput(val) {
-      return String(val || '')
-        .replace(/[！-～]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xfee0))
-        .replace(/ /g, ' ')
-        .trim();
+      return String(val || '').replace(/[！-～]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xfee0)).trim();
+    }
+
+    function normalizeAnswerKey(ans, opts = {}) {
+      const cleaned = normalizeInput(ans).toUpperCase().replace(/^[\(\[（【\s]*|[)\]）】\.\、:：\s]*$/g, '');
+      if (['A', 'B', 'C', 'D'].includes(cleaned)) return cleaned;
+      const found = Object.entries(opts).find(([, v]) => String(v || '').trim() === String(ans || '').trim());
+      return found ? found[0] : cleaned;
     }
 
     function escapeHtmlText(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function cleanSubjectName(raw) {
-      const s = String(raw || '').trim();
-      if (!s) return '';
-      if (/synnie\s*專區/i.test(s)) return '';
-      return s.split(/[／/|｜\-–—]/)[0].replace(/（.*?）|\(.*?\)/g, '').trim();
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     function makeWordsClickable(text) {
@@ -435,52 +371,42 @@
     async function fetchChineseMeaning(word) {
       const lower = String(word || '').toLowerCase().trim();
       if (!lower) return '查無中文解釋';
-      if (QUICK_ZH_DICT[lower]) return QUICK_ZH_DICT[lower];
       if (zhLookupCache.has(lower)) return zhLookupCache.get(lower);
-
       try {
         const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-TW&dt=t&q=${encodeURIComponent(lower)}`;
         const res = await fetch(url);
         if (res.ok) {
           const data = await res.json();
-          const translated = Array.isArray(data?.[0])
-            ? data[0].map(seg => seg?.[0] || '').join('').trim()
-            : '';
+          const translated = Array.isArray(data?.[0]) ? data[0].map(seg => seg?.[0] || '').join('').trim() : '';
           if (translated && translated.toLowerCase() !== lower) {
             zhLookupCache.set(lower, translated);
             return translated;
           }
         }
       } catch (e) {}
-
-      const fallback = '待補充中文（已播放發音，可按下方按鈕加入單字庫）';
-      zhLookupCache.set(lower, fallback);
-      return fallback;
+      return '待補充中文（已播放發音）';
     }
 
     function speakWord(word) {
-      const target = String(word || '').trim();
-      if (!target || !('speechSynthesis' in window)) return;
+      if (!word || !('speechSynthesis' in window)) return;
       try {
         window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(target);
-        utterance.lang = 'en-US';
-        utterance.rate = 0.95;
-        window.speechSynthesis.speak(utterance);
+        const u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-US';
+        u.rate = 0.95;
+        window.speechSynthesis.speak(u);
       } catch (e) {}
     }
 
     async function lookupWord(word) {
-      const cleanWord = String(word || '').trim();
-      if (!cleanWord) return;
-      activeSelectedWord = cleanWord;
+      activeSelectedWord = word;
       activeWordDefinition = '查詢中...';
-      document.getElementById('panel-word').innerText = cleanWord;
+      document.getElementById('panel-word').innerText = word;
       document.getElementById('panel-definition').innerText = '查詢中文中...';
       document.getElementById('vocab-card-panel').classList.remove('hidden');
-      speakWord(cleanWord);
-      const meaning = await fetchChineseMeaning(cleanWord);
-      if (activeSelectedWord === cleanWord) {
+      speakWord(word);
+      const meaning = await fetchChineseMeaning(word);
+      if (activeSelectedWord === word) {
         activeWordDefinition = meaning;
         document.getElementById('panel-definition').innerText = meaning;
       }
@@ -488,95 +414,24 @@
 
     function showLoginError(msg) {
       const box = document.getElementById('login-error-msg');
-      if (box) {
-        box.textContent = msg;
-        box.classList.remove('hidden');
-      } else {
-        alert(msg);
-      }
+      box.textContent = msg;
+      box.classList.remove('hidden');
     }
 
     function clearLoginError() {
       const box = document.getElementById('login-error-msg');
-      if (box) {
-        box.textContent = '';
-        box.classList.add('hidden');
-      }
+      box.textContent = '';
+      box.classList.add('hidden');
     }
 
     function getDefaultTreasuresState() {
       const now = new Date();
-      return {
-        yearMonth: `${now.getFullYear()}-${now.getMonth() + 1}`,
-        unlockedList: [],
-        yearlyTrophies: []
-      };
+      return { yearMonth: `${now.getFullYear()}-${now.getMonth() + 1}`, unlockedList: [], yearlyTrophies: [] };
     }
 
     function saveTreasuresStateLocal(state) {
-      if (!currentUser || !currentUser.email) return;
+      if (!currentUser?.email) return;
       localStorage.setItem('yh_treasures_' + currentUser.email.toLowerCase(), JSON.stringify(state));
-    }
-
-    function getLogRetentionKey(log) {
-      if (!log || typeof log !== 'object') return '';
-      if (log.id) return String(log.id).trim();
-      return `${String(log.timestamp || log.date || '').trim()}_${log.range || ''}_${log.total || 0}_${log.correct || 0}_${log.wrong || 0}`;
-    }
-
-    function parseLogDate(log) {
-      const ts = String(log?.timestamp || log?.date || '').trim();
-      if (!ts) return null;
-      const datePart = ts.split(' ')[0];
-      const parts = datePart.split(/[\/\-]/).map(Number);
-      if (parts.length === 3 && !parts.some(isNaN)) return new Date(parts[0], parts[1] - 1, parts[2]);
-      if (parts.length === 2 && !parts.some(isNaN)) {
-        const now = new Date();
-        return new Date(now.getFullYear(), parts[0] - 1, parts[1]);
-      }
-      const fallback = new Date(ts);
-      return isNaN(fallback.getTime()) ? null : fallback;
-    }
-
-    function filterLogsToRecentMonths(logs) {
-      if (!Array.isArray(logs)) return [];
-      const now = new Date();
-      const prevMonthStart = new Date(now.getFullYear(), now.getMonth() - 1, 1);
-      prevMonthStart.setHours(0, 0, 0, 0);
-      const dayOfWeek = (now.getDay() + 6) % 7;
-      const weekStart = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dayOfWeek);
-      weekStart.setHours(0, 0, 0, 0);
-      const cutoff = prevMonthStart < weekStart ? prevMonthStart : weekStart;
-      return logs.filter(log => {
-        const d = parseLogDate(log);
-        return !d || d >= cutoff;
-      });
-    }
-
-    function mergeLogsPreservingLocal(localLogs, cloudLogs) {
-      const mergedMap = new Map();
-      (Array.isArray(localLogs) ? localLogs : []).forEach(log => {
-        const key = getLogRetentionKey(log);
-        if (key) mergedMap.set(key, log);
-      });
-      (Array.isArray(cloudLogs) ? cloudLogs : []).forEach(log => {
-        const key = getLogRetentionKey(log);
-        if (key && !mergedMap.has(key)) mergedMap.set(key, log);
-      });
-      return filterLogsToRecentMonths(Array.from(mergedMap.values()));
-    }
-
-    function mergeByKeyPreservingLocal(localArr, cloudArr, keyFn) {
-      const map = new Map();
-      (Array.isArray(localArr) ? localArr : []).forEach(item => {
-        const k = keyFn(item);
-        if (k) map.set(k, item);
-      });
-      (Array.isArray(cloudArr) ? cloudArr : []).forEach(item => {
-        const k = keyFn(item);
-        if (k && !map.has(k)) map.set(k, item);
-      });
-      return Array.from(map.values());
     }
 
     window.onload = () => {
@@ -584,24 +439,16 @@
       if (savedUser) {
         try {
           currentUser = JSON.parse(savedUser);
-          if (currentUser && currentUser.email) {
+          if (currentUser?.email) {
             sessionLoginTime = new Date().toLocaleString('zh-TW', { hour12: false });
             const modal = document.getElementById('login-modal');
             modal.classList.add('hidden');
             modal.style.display = 'none';
             document.getElementById('user-status').innerText = `👤 ${currentUser.email}`;
-
-            if (currentUser.email.toLowerCase() === ADMIN_EMAIL) {
-              setupAdminView();
-            } else {
-              loadUserData();
-              renderDiaryStats(true);
-              loadQuestions();
-            }
+            if (currentUser.email.toLowerCase() === ADMIN_EMAIL) setupAdminView();
+            else { loadUserData(); renderDiaryStats(true); loadQuestions(); }
           }
-        } catch (e) {
-          localStorage.removeItem('yh_user_v16');
-        }
+        } catch (e) { localStorage.removeItem('yh_user_v16'); }
       }
     };
 
@@ -613,96 +460,54 @@
       document.getElementById('nav-home-btn').innerText = '管理者後台';
     }
 
+    function handleLogin(e) {
+      if (e?.preventDefault) e.preventDefault();
+      clearLoginError();
+      const email = normalizeInput(document.getElementById('login-email').value).toLowerCase();
+      const rawPass = normalizeInput(document.getElementById('login-pass').value);
+      if (!email) return showLoginError('請輸入 Email 帳號');
+      if (!rawPass) return showLoginError('請輸入通關密碼');
+      if (email === ADMIN_EMAIL && rawPass !== ADMIN_PASS) return showLoginError('管理者通關密碼錯誤！');
+      if (email !== ADMIN_EMAIL && rawPass !== STUDENT_PASS && rawPass !== ADMIN_PASS) return showLoginError('通關密碼錯誤！');
+
+      currentUser = { email };
+      sessionLoginTime = new Date().toLocaleString('zh-TW', { hour12: false });
+      localStorage.setItem('yh_user_v16', JSON.stringify(currentUser));
+      const modal = document.getElementById('login-modal');
+      modal.classList.add('hidden');
+      modal.style.display = 'none';
+      document.getElementById('user-status').innerText = `👤 ${email}`;
+      if (email === ADMIN_EMAIL) setupAdminView();
+      else { loadUserData(); renderDiaryStats(true); loadQuestions(); }
+    }
+
+    function logout() {
+      localStorage.removeItem('yh_user_v16');
+      location.reload();
+    }
+
     async function loadUserData() {
       if (!currentUser) return;
       const emailKey = currentUser.email.toLowerCase();
-
-      let localData = { logs: [], wrongs: [], vocab: [] };
       try {
-        const savedLocal = localStorage.getItem('yh_student_' + emailKey);
+        const savedLocal = JSON.parse(localStorage.getItem('yh_student_' + emailKey) || 'null');
         if (savedLocal) {
-          const parsed = JSON.parse(savedLocal);
-          if (parsed && typeof parsed === 'object') {
-            localData.logs = filterLogsToRecentMonths(parsed.logs || []);
-            localData.wrongs = Array.isArray(parsed.wrongs) ? parsed.wrongs : [];
-            localData.vocab = Array.isArray(parsed.vocab) ? parsed.vocab : [];
-          }
+          userLogs = savedLocal.logs || [];
+          wrongQuestions = savedLocal.wrongs || [];
+          vocabBank = savedLocal.vocab || [];
         }
       } catch (e) {}
-
-      userLogs = localData.logs;
-      wrongQuestions = localData.wrongs;
-      vocabBank = localData.vocab;
       updateWrongBadge();
       updateVocabBadge();
       renderDiaryStats(true);
-
-      try {
-        showStatus('正在從雲端同步您的跨裝置學習紀錄（已保留本機近期紀錄）...', 'info');
-        const res = await fetch(`${GAS_API_URL}?email=${encodeURIComponent(emailKey)}&_t=${Date.now()}`, {
-          cache: 'no-store'
-        });
-        const cloudData = await res.json();
-
-        if (cloudData && cloudData.status === 'success') {
-          userLogs = mergeLogsPreservingLocal(localData.logs, cloudData.logs || []);
-          wrongQuestions = mergeByKeyPreservingLocal(
-            localData.wrongs,
-            cloudData.wrongs || [],
-            w => String(w?.id || w?.questionText || '').trim()
-          );
-          vocabBank = mergeByKeyPreservingLocal(
-            localData.vocab,
-            cloudData.vocab || [],
-            v => String(v?.word || '').toLowerCase().trim()
-          );
-
-          let localTreasures = null;
-          try {
-            const rawLocalT = localStorage.getItem('yh_treasures_' + emailKey);
-            if (rawLocalT) localTreasures = JSON.parse(rawLocalT);
-          } catch (e) {}
-
-          const cloudTreasures = (cloudData.treasuresState && typeof cloudData.treasuresState === 'object')
-            ? cloudData.treasuresState
-            : null;
-
-          if (cloudTreasures && (Array.isArray(cloudTreasures.unlockedList) && cloudTreasures.unlockedList.length > 0 || !localTreasures)) {
-            saveTreasuresStateLocal(Object.assign(getDefaultTreasuresState(), localTreasures || {}, cloudTreasures));
-          } else if (localTreasures) {
-            saveTreasuresStateLocal(Object.assign(getDefaultTreasuresState(), localTreasures));
-          } else {
-            saveTreasuresStateLocal(getDefaultTreasuresState());
-          }
-
-          localStorage.setItem('yh_student_' + emailKey, JSON.stringify({
-            logs: userLogs,
-            wrongs: wrongQuestions,
-            vocab: vocabBank
-          }));
-
-          updateWrongBadge();
-          updateVocabBadge();
-          renderDiaryStats(true);
-          showStatus('已同步完成！本機已自動保留當天、當週、當月與上月紀錄。', 'success');
-        }
-      } catch (err) {
-        showStatus('目前無法連線雲端成績表，已先顯示本機保留的近期紀錄。', 'info');
-      }
     }
 
     function saveUserDataToLocal(syncToCloud = true) {
       if (!currentUser || currentUser.email.toLowerCase() === ADMIN_EMAIL) return;
       const emailKey = currentUser.email.toLowerCase();
-      userLogs = filterLogsToRecentMonths(userLogs);
-      localStorage.setItem('yh_student_' + emailKey, JSON.stringify({
-        logs: userLogs,
-        wrongs: wrongQuestions,
-        vocab: vocabBank
-      }));
+      localStorage.setItem('yh_student_' + emailKey, JSON.stringify({ logs: userLogs, wrongs: wrongQuestions, vocab: vocabBank }));
       updateWrongBadge();
       updateVocabBadge();
-
       if (syncToCloud) {
         fetch(GAS_API_URL, {
           method: 'POST',
@@ -713,650 +518,95 @@
             email: emailKey,
             logs: userLogs,
             wrongItems: wrongQuestions,
-            vocabBank: vocabBank,
+            vocabBank,
             treasuresState: JSON.parse(localStorage.getItem('yh_treasures_' + emailKey) || 'null')
           })
         }).catch(() => {});
       }
     }
 
-    function formatWrongItemsForSheet(items) {
-      if (!Array.isArray(items) || items.length === 0) return '無錯題';
-      return items.map((item, idx) => {
-        const qNum = item.number || (idx + 1);
-        const qText = String(item.questionText || item.question || item.text || '').trim() || '(題目文字未取得)';
-        const qLine = /^\d+[\.、\s]/.test(qText) ? qText : `${qNum}. ${qText}`;
-        const opts = item.opts || item.options || {};
-        const optParts = ['A', 'B', 'C', 'D']
-          .filter(k => opts[k] !== undefined && opts[k] !== null && String(opts[k]).trim() !== '')
-          .map(k => `(${k}) ${String(opts[k]).trim()}`);
-        const optLine = optParts.length > 0 ? optParts.join('  ') : '(選項未取得)';
-        const userAns = String(item.userAnswer || item.selected || '').trim().toUpperCase();
-        const correctAns = String(item.answer || item.correctAnswer || '').trim().toUpperCase();
-        return [qLine, optLine, `↳ 學生選錯: (${userAns || '?'}) | 正確答案: (${correctAns || '?'})`].join('\n');
-      }).join('\n\n--------------------\n\n');
-    }
-
-    function recordQuizSession(totalCount, correctCount, wrongCount, rangeText, sessionWrongItems = [], attemptedIds = [], correctIds = [], elapsedMinutes = 0) {
-      if (!currentUser || currentUser.email.toLowerCase() === ADMIN_EMAIL) return;
-
-      const now = new Date();
-      const yStr = now.getFullYear();
-      const mStr = String(now.getMonth() + 1).padStart(2, '0');
-      const dStr = String(now.getDate()).padStart(2, '0');
-      const dateKey = `${yStr}/${mStr}/${dStr}`;
-      const timeStr = now.toLocaleTimeString('zh-TW', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
-
-      const sessionData = {
-        id: 'log_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4),
-        date: dateKey,
-        timestamp: `${dateKey} ${timeStr}`,
-        loginTime: sessionLoginTime || `${dateKey} ${timeStr}`,
-        durationMinutes: Number(elapsedMinutes || 0),
-        timeOnly: timeStr,
-        total: totalCount,
-        correct: correctCount,
-        wrong: wrongCount,
-        range: rangeText,
-        wrongItems: sessionWrongItems,
-        attemptedItems: attemptedIds,
-        correctItems: correctIds
-      };
-
-      userLogs.push(sessionData);
-      saveUserDataToLocal(false);
-      renderDiaryStats(false);
-
-      const syncPayload = {
-        id: sessionData.id,
-        action: 'recordQuiz',
-        email: currentUser.email.toLowerCase(),
-        student: currentUser.email.split('@')[0],
-        loginTime: sessionData.loginTime,
-        durationMinutes: sessionData.durationMinutes,
-        subjects: rangeText,
-        timestamp: sessionData.timestamp,
-        quizTime: sessionData.timestamp,
-        total: totalCount,
-        totalCount: totalCount,
-        correct: correctCount,
-        wrong: wrongCount,
-        wrongCount: wrongCount,
-        range: rangeText,
-        gradeCategory: rangeText,
-        wrongItems: sessionWrongItems,
-        attemptedItems: attemptedIds,
-        correctItems: correctIds,
-        wrongContent: formatWrongItemsForSheet(sessionWrongItems),
-        treasuresState: JSON.parse(localStorage.getItem('yh_treasures_' + currentUser.email.toLowerCase()) || 'null')
-      };
-
-      fetch(GAS_API_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(syncPayload)
-      })
-      .then(() => {
-        showStatus(`已同步成績至 Google Sheet（${currentUser.email}｜${rangeText}｜錯 ${wrongCount} 題）`, 'success');
-      })
-      .catch(() => {
-        showStatus('成績已存於本機，但雲端同步時發生網路錯誤，請稍後再試。', 'error');
-      });
-
-      return sessionData;
-    }
-
-    function renderDiaryStats(silentUnlockModal = false) {
-      if (!currentUser || !currentUser.email) return;
-
-      const now = new Date();
-      const currentYear = now.getFullYear();
-      const currentMonth = now.getMonth() + 1;
-      const todayFull = `${currentYear}/${String(currentMonth).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')}`;
-      const todayShort = `${String(currentMonth).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')}`;
-
-      document.getElementById('diary-month-badge').innerText = `本月 (${currentYear}年${currentMonth}月)`;
-
-      let totalCorrectCount = 0;
-      let monthCorrectCount = 0;
-      let hasPracticedToday = false;
-
-      const rawT = localStorage.getItem('yh_treasures_' + currentUser.email.toLowerCase());
-      let savedTreasuresState = rawT ? Object.assign(getDefaultTreasuresState(), JSON.parse(rawT)) : getDefaultTreasuresState();
-
-      if (savedTreasuresState.yearMonth !== `${currentYear}-${currentMonth}`) {
-        if (savedTreasuresState.unlockedList && savedTreasuresState.unlockedList.length > 0) {
-          if (!savedTreasuresState.yearlyTrophies) savedTreasuresState.yearlyTrophies = [];
-          savedTreasuresState.yearlyTrophies.push({
-            title: `${savedTreasuresState.yearMonth} 柯基榮譽收藏`,
-            items: [...savedTreasuresState.unlockedList]
-          });
-        }
-        savedTreasuresState = {
-          yearMonth: `${currentYear}-${currentMonth}`,
-          unlockedList: [],
-          yearlyTrophies: savedTreasuresState.yearlyTrophies || []
-        };
-      }
-
-      userLogs.forEach(log => {
-        const ts = String(log.timestamp || '').trim();
-        const datePart = ts.split(' ')[0];
-        if (datePart === todayFull || datePart === todayShort) hasPracticedToday = true;
-
-        const isCurrentMonthLog = ts.startsWith(`${currentYear}/${String(currentMonth).padStart(2, '0')}`) ||
-                                   ts.startsWith(`${String(currentMonth).padStart(2, '0')}/`);
-
-        const logCorrectNum = (Array.isArray(log.correctItems) && log.correctItems.length > 0)
-          ? log.correctItems.length
-          : (Number(log.correct) || 0);
-
-        totalCorrectCount += logCorrectNum;
-        if (isCurrentMonthLog) monthCorrectCount += logCorrectNum;
-      });
-
-      document.getElementById('diary-correct-unique').innerText = `${totalCorrectCount} 題`;
-
-      const targetUnlockedCount = Math.min(Math.floor(monthCorrectCount / 50), 12);
-      document.getElementById('diary-level-badge').innerText = `🐶 本月累積答對 ${monthCorrectCount} 題`;
-
-      if (!savedTreasuresState.unlockedList) savedTreasuresState.unlockedList = [];
-      let newlyUnlocked = [];
-
-      while (savedTreasuresState.unlockedList.length < targetUnlockedCount && savedTreasuresState.unlockedList.length < TREASURES.length) {
-        const availableTreasures = TREASURES.filter(t => !savedTreasuresState.unlockedList.some(u => u.id === t.id));
-        if (availableTreasures.length > 0) {
-          const picked = availableTreasures[Math.floor(Math.random() * availableTreasures.length)];
-          savedTreasuresState.unlockedList.push(picked);
-          newlyUnlocked.push(picked);
-        } else {
-          break;
-        }
-      }
-
-      saveTreasuresStateLocal(savedTreasuresState);
-      if (newlyUnlocked.length > 0 && !silentUnlockModal) showTreasureUnlockModal(newlyUnlocked);
-
-      const box1 = document.getElementById('sys-box-1');
-      const icon1 = document.getElementById('sys-icon-1');
-      const t1 = document.getElementById('sys-text-1');
-      if (hasPracticedToday) {
-        box1.className = "flex items-center gap-3 p-3 rounded-xl bg-pink-50 border border-pink-200 transition-colors";
-        icon1.className = "w-7 h-7 flex items-center justify-center rounded-lg bg-pink-200 text-pink-700 font-bold text-sm shadow-sm";
-        icon1.innerText = "🐶✅";
-        t1.className = "font-medium text-pink-700";
-        t1.innerText = `今日 (${todayShort}) 已完成線上刷題練習 (已達成 ✅，明天自動重置)`;
-      } else {
-        box1.className = "flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 transition-colors";
-        icon1.className = "w-7 h-7 flex items-center justify-center rounded-lg bg-slate-200 text-slate-500 font-bold text-sm";
-        icon1.innerText = "🐶";
-        t1.className = "font-medium text-slate-500";
-        t1.innerText = `今日 (${todayShort}) 完成至少 1 次線上刷題或練習 (尚未完成)`;
-      }
-
-      const box2 = document.getElementById('sys-box-2');
-      const icon2 = document.getElementById('sys-icon-2');
-      const t2 = document.getElementById('sys-text-2');
-      const nextTarget = (targetUnlockedCount < 12) ? (targetUnlockedCount + 1) * 50 : 600;
-
-      if (targetUnlockedCount > 0) {
-        box2.className = "flex items-center gap-3 p-3 rounded-xl bg-pink-50 border border-pink-200 transition-colors";
-        icon2.className = "w-7 h-7 flex items-center justify-center rounded-lg bg-pink-200 text-pink-700 font-bold text-sm shadow-sm";
-        icon2.innerText = "🐶✅";
-        t2.className = "font-medium text-pink-700";
-        t2.innerText = `本月已成功解鎖 ${targetUnlockedCount} 款隨機柯基寶物！(距離下一款還需答對 ${nextTarget - monthCorrectCount} 題)`;
-      } else {
-        box2.className = "flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 transition-colors";
-        icon2.className = "w-7 h-7 flex items-center justify-center rounded-lg bg-slate-200 text-slate-500 font-bold text-sm";
-        icon2.innerText = "🐶";
-        t2.className = "font-medium text-slate-500";
-        t2.innerText = `本月已答對 ${monthCorrectCount} 題 / 滿 50 題隨機解鎖第一款柯基 (還差 ${50 - (monthCorrectCount % 50)} 題)`;
-      }
-
-      renderTreasuresUI(savedTreasuresState);
-    }
-
-    function showTreasureUnlockModal(newItems) {
-      const showcase = document.getElementById('unlocked-treasures-showcase');
-      showcase.innerHTML = '';
-      newItems.forEach(item => {
-        showcase.innerHTML += `
-          <div class="bg-gradient-to-b from-amber-50 to-amber-100 border-2 border-amber-300 rounded-2xl p-5 flex flex-col items-center justify-center shadow-md min-w-[150px]">
-            <div class="text-5xl mb-2 animate-bounce">${item.icon}</div>
-            <div class="text-lg font-black text-amber-900">${item.name}</div>
-            <span class="text-xs font-bold text-amber-700 bg-amber-200/70 px-2.5 py-0.5 rounded-full mt-1">可愛${item.type}</span>
-          </div>
-        `;
-      });
-      document.getElementById('treasure-unlock-modal').classList.remove('hidden');
-    }
-
-    function closeTreasureModal() {
-      document.getElementById('treasure-unlock-modal').classList.add('hidden');
-    }
-
-    function renderTreasuresUI(state) {
-      const monthGrid = document.getElementById('month-treasure-grid');
-      const yearGrid = document.getElementById('year-treasure-grid');
-      monthGrid.innerHTML = '';
-      yearGrid.innerHTML = '';
-
-      const unlockedIds = new Set((state.unlockedList || []).map(item => item.id));
-      document.getElementById('month-treasure-count').innerText = `已收集 ${unlockedIds.size} / 12`;
-
-      TREASURES.forEach(t => {
-        const isUnlocked = unlockedIds.has(t.id);
-        monthGrid.innerHTML += `
-          <div class="p-3 rounded-2xl border text-center flex flex-col items-center justify-center transition-all ${isUnlocked ? 'bg-amber-50 border-amber-300 shadow-sm' : 'bg-slate-100 border-slate-200 opacity-45 grayscale'}">
-            <span class="text-3xl leading-none">${t.icon}</span>
-            <span class="text-xs font-bold text-slate-700 mt-1.5 truncate w-full">${t.name}</span>
-            <span class="text-[10px] mt-0.5 ${isUnlocked ? 'text-amber-600 font-bold' : 'text-slate-400'}">${isUnlocked ? '已獲得' : '未解鎖'}</span>
-          </div>
-        `;
-      });
-
-      const trophies = state.yearlyTrophies || [];
-      document.getElementById('year-treasure-count').innerText = `年度總收藏: ${trophies.reduce((acc, t) => acc + t.items.length, 0)} 款柯基`;
-
-      if (trophies.length === 0) {
-        yearGrid.innerHTML = `<div class="col-span-full text-xs text-slate-400 text-center py-2">跨月結算後的柯基寶物將自動永久存入年度榮譽殿堂！</div>`;
-      } else {
-        trophies.forEach(trophy => {
-          const itemsHtml = trophy.items.map(item => `<span class="text-xl" title="${item.name}">${item.icon}</span>`).join(' ');
-          yearGrid.innerHTML += `
-            <div class="p-3 rounded-2xl border bg-gradient-to-br from-amber-100 to-amber-200 border-amber-400 shadow-sm space-y-1 col-span-1">
-              <div class="text-[11px] font-bold text-amber-900">${trophy.title}</div>
-              <div class="flex flex-wrap gap-1.5 items-center justify-center pt-1">${itemsHtml}</div>
-            </div>
-          `;
-        });
-      }
-    }
-
-    function exportToWord(elementId, fileNamePrefix) {
-      const element = document.getElementById(elementId);
-      if (!element || element.innerHTML.trim() === '') return alert('目前沒有內容可以下載！');
-      showStatus('正在產生 Word 檔案...', 'info');
-      try {
-        const clone = element.cloneNode(true);
-        clone.querySelectorAll('.no-print').forEach(el => el.remove());
-        const htmlContent = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${fileNamePrefix}</title></head><body>${clone.innerHTML}</body></html>`;
-        const blob = new Blob(['\ufeff' + htmlContent], { type: 'application/msword' });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        const now = new Date();
-        link.href = url;
-        link.download = `${fileNamePrefix}_${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}.doc`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(url);
-        showStatus('Word 檔案已成功下載！', 'success');
-      } catch (err) {
-        alert('Word 檔案產生失敗，請稍後再試。');
-      }
-    }
-
-    async function exportToJPG(elementId, fileNamePrefix) {
-      const element = document.getElementById(elementId);
-      if (!element || element.innerHTML.trim() === '') return alert('目前沒有內容可以匯出成圖片！');
-      showStatus('正在產生高畫質 JPG 圖片，請稍候...', 'info');
-      try {
-        const noPrintEls = element.querySelectorAll('.no-print');
-        noPrintEls.forEach(el => el.style.display = 'none');
-        const canvas = await html2canvas(element, { scale: 2, useCORS: true, backgroundColor: '#ffffff', logging: false });
-        noPrintEls.forEach(el => el.style.display = '');
-        const link = document.createElement('a');
-        const now = new Date();
-        link.download = `${fileNamePrefix}_${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}.jpg`;
-        link.href = canvas.toDataURL('image/jpeg', 0.92);
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        showStatus('JPG 圖片已成功下載！', 'success');
-      } catch (err) {
-        alert('圖片產生失敗，請稍後再試或改用列印功能。');
-      }
-    }
-
-    function handleLogin(e) {
-      if (e && typeof e.preventDefault === 'function') e.preventDefault();
-      clearLoginError();
-
-      const email = normalizeInput(document.getElementById('login-email').value).toLowerCase();
-      const rawPass = normalizeInput(document.getElementById('login-pass').value);
-      const compactPass = rawPass.replace(/\s+/g, '');
-
-      if (!email) return showLoginError('請輸入 Email 帳號');
-      if (!compactPass) return showLoginError('請輸入通關密碼');
-
-      if (email === ADMIN_EMAIL) {
-        if (rawPass !== ADMIN_PASS && compactPass !== ADMIN_PASS) return showLoginError('管理者通關密碼錯誤！');
-      } else {
-        if (rawPass !== STUDENT_PASS && compactPass !== STUDENT_PASS && rawPass !== ADMIN_PASS && compactPass !== ADMIN_PASS) {
-          return showLoginError('通關密碼錯誤，請輸入正確通關密碼！');
-        }
-      }
-
-      currentUser = { email };
-      sessionLoginTime = new Date().toLocaleString('zh-TW', { hour12: false });
-      try { localStorage.setItem('yh_user_v16', JSON.stringify(currentUser)); } catch (err) {}
-
-      const modal = document.getElementById('login-modal');
-      modal.classList.add('hidden');
-      modal.style.display = 'none';
-      document.getElementById('user-status').innerText = `👤 ${email}`;
-
-      if (email === ADMIN_EMAIL) {
-        setupAdminView();
-      } else {
-        loadUserData();
-        renderDiaryStats(true);
-        loadQuestions();
-      }
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      const form = document.getElementById('login-form');
-      if (form) form.addEventListener('submit', handleLogin);
-    });
-
-    function logout() {
-      localStorage.removeItem('yh_user_v16');
-      location.reload();
-    }
-
-    function isPassageRow(q) {
-      const text = String(q?.questionText || '').trim();
-      const hasBlankPattern = /_{2,}\s*\d+\s*_{2,}|【\s*\d+\s*】|\(\s*\d+\s*\)\s*_{2,}/.test(text);
-      const hasSubBlankPrompt = /第\s*\(?\d+\)?\s*[格題]/.test(text);
-      const hasOptions = ['A', 'B', 'C', 'D'].some(k => q?.opts && String(q.opts[k] || '').trim() !== '');
-      if (hasSubBlankPrompt) return false;
-      if (hasBlankPattern) return true;
-      if (!hasOptions && text.length >= 40) return true;
-      return false;
-    }
-
-    function extractSubQuestionNumber(q, fallbackOrder = Number.MAX_SAFE_INTEGER) {
-      const text = String(q?.questionText || '').trim();
-      const id = String(q?.id || '').trim();
-      const blankMatch = text.match(/第\s*[\(\[（【]?\s*(\d+)\s*[\)\]）】]?\s*[格題]/);
-      if (blankMatch) return parseInt(blankMatch[1], 10);
-      const idDashMatch = id.match(/^.+?[-_](\d+)$/);
-      if (idDashMatch) return parseInt(idDashMatch[1], 10);
-      const leadNumMatch = text.match(/^\s*[\(\[（【]?\s*(\d+)\s*[\)\]）】\.、\s]/);
-      if (leadNumMatch) return parseInt(leadNumMatch[1], 10);
-      return fallbackOrder;
-    }
-
-    function compareSubQuestionOrder(a, b) {
-      const numA = extractSubQuestionNumber(a.question, Number.isFinite(a.subOrder) ? a.subOrder : Number.MAX_SAFE_INTEGER);
-      const numB = extractSubQuestionNumber(b.question, Number.isFinite(b.subOrder) ? b.subOrder : Number.MAX_SAFE_INTEGER);
-      if (numA !== numB) return numA - numB;
-      return (a.rowIndex ?? 0) - (b.rowIndex ?? 0);
-    }
-
-    function detectGroupKind(q, firstSub, unitText) {
-      const combined = `${unitText || ''} ${q?.unit || ''} ${firstSub?.unit || ''} ${q?.questionText || ''}`;
-      return /克漏字|cloze|格/i.test(combined) ? 'cloze_group' : 'reading_group';
-    }
-
-    function buildQuestionUnits(questions) {
-      const passageById = new Map();
-      const childrenByParentId = new Map();
-      const consumedIds = new Set();
-      const units = [];
-
-      questions.forEach((q, rowIndex) => {
-        const cleanId = String(q.id || '').trim();
-        const dashMatch = cleanId.match(/^(.+?)[-_](\d+)$/);
-        if (dashMatch) {
-          const parentId = dashMatch[1].trim();
-          const subOrder = parseInt(dashMatch[2], 10) || 0;
-          if (!childrenByParentId.has(parentId)) childrenByParentId.set(parentId, []);
-          childrenByParentId.get(parentId).push({ question: q, subOrder, rowIndex });
-        } else {
-          passageById.set(cleanId, { q, rowIndex });
-        }
-      });
-
-      const parentIdsWithDash = new Set(childrenByParentId.keys());
-      let i = 0;
-
-      while (i < questions.length) {
-        const q = questions[i];
-        const cleanId = String(q.id || '').trim();
-        if (consumedIds.has(cleanId) && !parentIdsWithDash.has(cleanId)) {
-          i++;
-          continue;
-        }
-
-        if (parentIdsWithDash.has(cleanId)) {
-          const childEntries = (childrenByParentId.get(cleanId) || []).sort(compareSubQuestionOrder);
-          const subQuestions = childEntries.map(entry => {
-            consumedIds.add(String(entry.question.id || '').trim());
-            return entry.question;
-          });
-          consumedIds.add(cleanId);
-          const firstSub = subQuestions[0] || {};
-          units.push({
-            unitType: detectGroupKind(q, firstSub, q.unit || firstSub.unit || ''),
-            unitCount: 1,
-            id: cleanId,
-            subject: q.subject || firstSub.subject || '',
-            grade: q.grade || firstSub.grade || '',
-            unit: q.unit || firstSub.unit || '',
-            passage: q,
-            subQuestions
-          });
-          i++;
-          continue;
-        }
-
-        if (isPassageRow(q)) {
-          const groupSubs = [];
-          let j = i + 1;
-          while (j < questions.length) {
-            const candidate = questions[j];
-            const candId = String(candidate.id || '').trim();
-            if (consumedIds.has(candId)) { j++; continue; }
-            if (isPassageRow(candidate) || parentIdsWithDash.has(candId)) break;
-            const sameGrade = !q.grade || !candidate.grade || candidate.grade === q.grade;
-            const sameUnit = !q.unit || !candidate.unit || candidate.unit === q.unit;
-            const isSubBlankQ = /第\s*[\(\[（【]?\s*\d+\s*[\)\]）】]?\s*[格題]/.test(String(candidate.questionText || ''));
-            if (sameGrade && sameUnit && (isSubBlankQ || groupSubs.length < 20)) {
-              groupSubs.push({ question: candidate, subOrder: extractSubQuestionNumber(candidate, groupSubs.length + 1), rowIndex: j });
-              consumedIds.add(candId);
-              j++;
-            } else {
-              break;
-            }
-          }
-          consumedIds.add(cleanId);
-          groupSubs.sort(compareSubQuestionOrder);
-          const orderedSubQuestions = groupSubs.map(entry => entry.question);
-          const firstSub = orderedSubQuestions[0] || {};
-          units.push({
-            unitType: detectGroupKind(q, firstSub, q.unit || firstSub.unit || ''),
-            unitCount: 1,
-            id: cleanId,
-            subject: q.subject || firstSub.subject || '',
-            grade: q.grade || firstSub.grade || '',
-            unit: q.unit || firstSub.unit || '',
-            passage: q,
-            subQuestions: orderedSubQuestions
-          });
-          i = j;
-          continue;
-        }
-
-        consumedIds.add(cleanId);
-        units.push({
-          unitType: 'single',
-          unitCount: 1,
-          id: cleanId,
-          subject: q.subject || '',
-          grade: q.grade || '',
-          unit: q.unit || '',
-          question: q
-        });
-        i++;
-      }
-
-      return units;
-    }
-
-    function sumUnitCount(units) {
-      return (units || []).reduce((sum, item) => sum + (Number(item.unitCount) || 1), 0);
-    }
-
-    // 校正後的欄位對應：支援你刪減後的 10 欄（grade, unit, question, optA, optB, optC, optD, answer, explanation, subject（科目））
-    function buildColumnIndexMap(tableCols) {
-      const labels = (tableCols || []).map(col => String(col?.label || '').trim().toLowerCase().replace(/\s+/g, ''));
-      const findIdx = (patterns) => labels.findIndex(lbl => patterns.some(p => lbl === p || lbl.includes(p)));
-      return {
-        id: findIdx(['id', '編號', '題號']),
-        grade: findIdx(['grade', '年級']),
-        unit: findIdx(['unit', 'category', '類別', '單元']),
-        questionText: findIdx(['question', '題目', 'stem']),
-        optA: findIdx(['opta', '選項a']),
-        optB: findIdx(['optb', '選項b']),
-        optC: findIdx(['optc', '選項c']),
-        optD: findIdx(['optd', '選項d']),
-        answer: findIdx(['answer', 'ans', '答案']),
-        explanation: findIdx(['explanation', 'exp', '解析', '詳解']),
-        subject: findIdx(['subject（科目）', 'subject(科目)', 'subject', '科目'])
-      };
-    }
-
-    const QUESTIONS_CACHE_KEY = 'yh_questions_snapshot_v2';
-
-    function parseQuestionsFromMatrix(matrix, tableCols = []) {
-      const colMap = buildColumnIndexMap(tableCols);
-      const hasIdCol = colMap.id >= 0;
+    // 固定 10 欄解析（依你的最新欄位順序）：
+    // 0: grade | 1: unit | 2: question | 3: optA | 4: optB | 5: optC | 6: optD | 7: answer | 8: explanation | 9: subject（科目）
+    function parseTenColMatrix(matrix) {
       const parsed = [];
-
       matrix.forEach((cols, idx) => {
-        const getByKey = (key, fallbackIdx) => {
-          const targetIdx = colMap[key] >= 0 ? colMap[key] : fallbackIdx;
-          return targetIdx >= 0 && targetIdx < cols.length ? String(cols[targetIdx] ?? '').trim() : '';
-        };
+        const c0 = String(cols[0] ?? '').trim();
+        const c1 = String(cols[1] ?? '').trim();
+        const c2 = String(cols[2] ?? '').trim();
+        const c3 = String(cols[3] ?? '').trim();
+        const c4 = String(cols[4] ?? '').trim();
+        const c5 = String(cols[5] ?? '').trim();
+        const c6 = String(cols[6] ?? '').trim();
+        const c7 = String(cols[7] ?? '').trim();
+        const c8 = String(cols[8] ?? '').trim();
+        const c9 = String(cols[9] ?? '').trim();
 
-        const id = hasIdCol ? (getByKey('id', 0) || String(idx + 1)) : String(idx + 1);
-        const grade = getByKey('grade', hasIdCol ? 1 : 0);
-        const unit = getByKey('unit', hasIdCol ? 2 : 1);
-        const questionText = getByKey('questionText', hasIdCol ? 3 : 2);
-        const opts = {
-          A: getByKey('optA', hasIdCol ? 4 : 3),
-          B: getByKey('optB', hasIdCol ? 5 : 4),
-          C: getByKey('optC', hasIdCol ? 6 : 5),
-          D: getByKey('optD', hasIdCol ? 7 : 6)
-        };
-        const answer = getByKey('answer', hasIdCol ? 8 : 7);
-        const explanation = getByKey('explanation', hasIdCol ? 9 : 8);
-        const subject = cleanSubjectName(getByKey('subject', hasIdCol ? 10 : 9));
+        // 略過標題列
+        if (idx === 0 && /^(grade|年級)$/i.test(c0) && /^(question|題目)$/i.test(c2)) return;
+        if (!c2) return;
 
-        if (idx === 0 && /^(grade|年級)$/i.test(grade) && /^(question|題目)$/i.test(questionText)) return;
-        if (questionText) parsed.push({ id, grade, unit, questionText, opts, answer, explanation, subject });
+        const opts = { A: c3, B: c4, C: c5, D: c6 };
+        const answer = normalizeAnswerKey(c7, opts);
+        const subject = c9 || '未分類';
+
+        parsed.push({
+          id: String(idx + 1),
+          grade: c0 || '未分年級',
+          unit: c1 || '未分單元',
+          questionText: c2,
+          opts,
+          answer,
+          explanation: c8,
+          subject
+        });
       });
-
       return parsed;
     }
 
-    function mergeQuestionsWithSnapshot(liveQuestions, snapshotQuestions) {
-      const map = new Map();
-      (Array.isArray(snapshotQuestions) ? snapshotQuestions : []).forEach(q => {
-        const key = `${String(q.id || '').trim()}||${String(q.questionText || '').trim()}`;
-        if (q.questionText) map.set(key, q);
-      });
-      (Array.isArray(liveQuestions) ? liveQuestions : []).forEach(q => {
-        const key = `${String(q.id || '').trim()}||${String(q.questionText || '').trim()}`;
-        if (q.questionText) map.set(key, q);
-      });
-      return Array.from(map.values());
+    function buildQuestionUnits(questions) {
+      return questions.map(q => ({
+        unitType: 'single',
+        unitCount: 1,
+        id: q.id,
+        subject: q.subject,
+        grade: q.grade,
+        unit: q.unit,
+        question: q
+      }));
     }
 
     async function loadQuestions() {
-      showStatus('連線至 Google Sheet 載入題庫中...', 'info');
-      let snapshotQuestions = [];
+      showStatus('連線至 Google Sheet 載入題庫中（10 欄固定校正）...', 'info');
       try {
-        const savedSnap = localStorage.getItem(QUESTIONS_CACHE_KEY);
-        if (savedSnap) snapshotQuestions = JSON.parse(savedSnap) || [];
-      } catch (e) {}
+        const res = await fetch(`${GOOGLE_SHEET_URL}&_t=${Date.now()}`, { cache: 'no-store' });
+        const text = await res.text();
+        const jsonText = text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1);
+        const data = JSON.parse(jsonText);
+        const rows = data.table?.rows || [];
+        const matrix = rows.map(r => (r.c || []).map(cell => cell ? String(cell.v ?? '').trim() : ''));
 
-      try {
-        let gasLoaded = false;
-        try {
-          const gasRes = await fetch(`${GAS_API_URL}?_t=${Date.now()}`, { cache: 'no-store' });
-          const gasJson = await gasRes.json();
-          if (Array.isArray(gasJson) && gasJson.length > 0 && gasJson[0].question) {
-            rawQuestions = gasJson.map((r, i) => ({
-              id: String(i + 1),
-              grade: String(r.grade || '').trim(),
-              unit: String(r.unit || '').trim(),
-              questionText: String(r.question || '').trim(),
-              opts: {
-                A: String(r.optA || '').trim(),
-                B: String(r.optB || '').trim(),
-                C: String(r.optC || '').trim(),
-                D: String(r.optD || '').trim()
-              },
-              answer: String(r.answer || '').trim(),
-              explanation: String(r.explanation || '').trim(),
-              subject: cleanSubjectName(r['subject（科目）'] || r.subject || '')
-            })).filter(q => q.questionText);
-            gasLoaded = rawQuestions.length > 0;
-          }
-        } catch (e) {}
-
-        if (!gasLoaded) {
-          const res = await fetch(`${GOOGLE_SHEET_URL}&_t=${Date.now()}`, { cache: 'no-store' });
-          const text = await res.text();
-          const jsonText = text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1);
-          const data = JSON.parse(jsonText);
-          const tableCols = data.table.cols || [];
-          const rows = data.table.rows || [];
-          const matrix = rows.map(r => (r.c || []).map(cell => cell ? String(cell.v ?? '').trim() : ''));
-          const liveQuestions = parseQuestionsFromMatrix(matrix, tableCols);
-          rawQuestions = mergeQuestionsWithSnapshot(liveQuestions, snapshotQuestions);
-        }
-
-        try { localStorage.setItem(QUESTIONS_CACHE_KEY, JSON.stringify(rawQuestions)); } catch (e) {}
+        rawQuestions = parseTenColMatrix(matrix);
+        localStorage.setItem('yh_questions_snapshot_v3', JSON.stringify(rawQuestions));
         questionUnits = buildQuestionUnits(rawQuestions);
         initSubjectFilter();
-        showStatus(`題庫載入成功！共 ${sumUnitCount(questionUnits)} 題（已校正為最新 10 欄結構）。`, 'success');
+        showStatus(`題庫載入成功！共 ${rawQuestions.length} 題（科目已正確對應第 10 欄）。`, 'success');
       } catch (err) {
-        if (snapshotQuestions.length > 0) {
-          rawQuestions = snapshotQuestions;
+        const snap = JSON.parse(localStorage.getItem('yh_questions_snapshot_v3') || '[]');
+        if (snap.length > 0) {
+          rawQuestions = snap;
           questionUnits = buildQuestionUnits(rawQuestions);
           initSubjectFilter();
-          showStatus(`無法連線試算表，已載入本機題庫快照共 ${sumUnitCount(questionUnits)} 題。`, 'info');
+          showStatus(`無法連線試算表，已載入本機快照共 ${rawQuestions.length} 題。`, 'info');
         } else {
-          showStatus('題庫載入失敗，請檢查 Google 試算表公開權限或網路連線。', 'error');
+          showStatus('題庫載入失敗，請確認 Google 試算表已設為「知道連結的任何人可檢視」。', 'error');
         }
       }
-    }
-
-    function getFilteredUnitsBySubject() {
-      const selectedSubject = document.querySelector('input[name="subject-option"]:checked')?.value || 'ALL';
-      if (selectedSubject === 'ALL') return questionUnits;
-      return questionUnits.filter(u => u.subject === selectedSubject);
     }
 
     function initSubjectFilter() {
       const subjects = [...new Set(questionUnits.map(u => u.subject))].filter(Boolean);
       const container = document.getElementById('subject-filter-container');
       const radioBox = document.getElementById('subject-radioes');
-
-      if (subjects.length === 0) {
-        container.classList.add('hidden');
-        document.getElementById('grade-label-num').innerText = '1';
-        document.getElementById('unit-label-num').innerText = '2';
-        initFilterOptions();
-        return;
-      }
-
       container.classList.remove('hidden');
       document.getElementById('grade-label-num').innerText = '2';
       document.getElementById('unit-label-num').innerText = '3';
@@ -1364,448 +614,264 @@
       let html = `
         <label class="flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
           <span class="flex items-center gap-2">
-            <input type="radio" name="subject-option" value="ALL" checked onchange="onSubjectChange()" class="text-brand-600 focus:ring-brand-500">
+            <input type="radio" name="subject-option" value="ALL" checked onchange="initFilterOptions()" class="text-brand-600">
             <span class="font-bold text-slate-800">全部科目</span>
           </span>
-          <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full ml-1">(${sumUnitCount(questionUnits)} 題)</span>
+          <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">(${questionUnits.length} 題)</span>
         </label>
       `;
 
       subjects.forEach(subj => {
-        const cnt = sumUnitCount(questionUnits.filter(u => u.subject === subj));
+        const cnt = questionUnits.filter(u => u.subject === subj).length;
         html += `
           <label class="flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
             <span class="flex items-center gap-2">
-              <input type="radio" name="subject-option" value="${escapeHtmlText(subj)}" onchange="onSubjectChange()" class="text-brand-600 focus:ring-brand-500">
+              <input type="radio" name="subject-option" value="${escapeHtmlText(subj)}" onchange="initFilterOptions()" class="text-brand-600">
               <span class="font-medium text-slate-800">${escapeHtmlText(subj)}</span>
             </span>
-            <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full ml-1">(${cnt} 題)</span>
+            <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">(${cnt} 題)</span>
           </label>
         `;
       });
-
       radioBox.innerHTML = html;
       initFilterOptions();
     }
 
-    function onSubjectChange() { initFilterOptions(); }
+    function getFilteredUnitsBySubject() {
+      const s = document.querySelector('input[name="subject-option"]:checked')?.value || 'ALL';
+      return s === 'ALL' ? questionUnits : questionUnits.filter(u => u.subject === s);
+    }
 
     function initFilterOptions() {
-      const subjectUnits = getFilteredUnitsBySubject();
-      const grades = [...new Set(subjectUnits.map(u => u.grade))].filter(Boolean);
+      const pool = getFilteredUnitsBySubject();
+      const grades = [...new Set(pool.map(u => u.grade))].filter(Boolean);
       const gradeContainer = document.getElementById('grade-radioes');
-      gradeContainer.innerHTML = '';
-
-      if (grades.length === 0) {
-        gradeContainer.innerHTML = '<span class="text-slate-400 text-xs">找不到年級分類，請確認試算表格式。</span>';
-        document.getElementById('category-checkboxes').innerHTML = '<span class="text-slate-400 text-xs">無可用學習類別</span>';
-        return;
-      }
-
-      grades.forEach((g, idx) => {
-        const gCount = sumUnitCount(subjectUnits.filter(u => u.grade === g));
-        gradeContainer.innerHTML += `
+      gradeContainer.innerHTML = grades.map((g, idx) => {
+        const cnt = pool.filter(u => u.grade === g).length;
+        return `
           <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
             <span class="flex items-center gap-2">
-              <input type="radio" name="grade-option" value="${escapeHtmlText(g)}" ${idx === 0 ? 'checked' : ''} onchange="onGradeChange()" class="text-brand-600 focus:ring-brand-500">
+              <input type="radio" name="grade-option" value="${escapeHtmlText(g)}" ${idx === 0 ? 'checked' : ''} onchange="onGradeChange()" class="text-brand-600">
               <span class="font-medium text-slate-800">${escapeHtmlText(g)}</span>
             </span>
-            <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">(${gCount} 題)</span>
+            <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">(${cnt} 題)</span>
           </label>
         `;
-      });
-
+      }).join('') || '<span class="text-slate-400 text-xs">無年級資料</span>';
       onGradeChange();
     }
 
     function onGradeChange() {
-      const selectedGrade = document.querySelector('input[name="grade-option"]:checked')?.value;
-      if (!selectedGrade) return;
-      const subjectUnits = getFilteredUnitsBySubject();
-      const filtered = subjectUnits.filter(u => u.grade === selectedGrade);
-      const units = [...new Set(filtered.map(u => u.unit))].filter(Boolean);
-      const unitContainer = document.getElementById('category-checkboxes');
-      unitContainer.innerHTML = '';
-
-      if (units.length === 0) {
-        unitContainer.innerHTML = '<span class="text-slate-400 text-xs">此年級無學習類別</span>';
-        return;
-      }
-
-      units.forEach(u => {
-        const uCount = sumUnitCount(filtered.filter(item => item.unit === u));
-        unitContainer.innerHTML += `
+      const g = document.querySelector('input[name="grade-option"]:checked')?.value;
+      const pool = getFilteredUnitsBySubject().filter(u => u.grade === g);
+      const units = [...new Set(pool.map(u => u.unit))].filter(Boolean);
+      document.getElementById('category-checkboxes').innerHTML = units.map(u => {
+        const cnt = pool.filter(item => item.unit === u).length;
+        return `
           <label class="flex items-center justify-between gap-2 p-2 rounded-lg hover:bg-slate-50 cursor-pointer">
             <span class="flex items-center gap-2">
-              <input type="checkbox" name="unit-checkbox" value="${escapeHtmlText(u)}" checked class="rounded border-slate-300 text-brand-600 focus:ring-brand-500">
+              <input type="checkbox" name="unit-checkbox" value="${escapeHtmlText(u)}" checked class="rounded border-slate-300 text-brand-600">
               <span class="text-slate-700">${escapeHtmlText(u)}</span>
             </span>
-            <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">(${uCount} 題)</span>
+            <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">(${cnt} 題)</span>
           </label>
         `;
-      });
+      }).join('') || '<span class="text-slate-400 text-xs">無單元資料</span>';
     }
 
     function toggleAllCategories(select) {
       document.querySelectorAll('input[name="unit-checkbox"]').forEach(cb => cb.checked = select);
     }
 
-    function startQuiz(mode) {
-      const selectedSubject = document.querySelector('input[name="subject-option"]:checked')?.value || 'ALL';
-      const selectedGrade = document.querySelector('input[name="grade-option"]:checked')?.value;
-      const selectedUnits = Array.from(document.querySelectorAll('input[name="unit-checkbox"]:checked')).map(cb => cb.value);
-      const targetUnitCount = parseInt(document.getElementById('question-count').value, 10) || 10;
-
-      if (!selectedGrade) return alert('請先選擇年級！');
-      if (selectedUnits.length === 0) return alert('請至少勾選一個學習類別！');
-
-      const availableUnits = questionUnits.filter(item =>
-        (selectedSubject === 'ALL' || item.subject === selectedSubject) &&
-        item.grade === selectedGrade &&
-        selectedUnits.includes(item.unit)
-      );
-
-      if (availableUnits.length === 0) return alert('在您選擇的條件下找不到對應題目！');
-
-      const shuffled = [...availableUnits].sort(() => 0.5 - Math.random());
-      const selectedUnitsList = [];
-      let accumulatedQuestionCount = 0;
-
-      for (const unitItem of shuffled) {
-        const weight = Number(unitItem.unitCount) || 1;
-        if (accumulatedQuestionCount + weight <= targetUnitCount || selectedUnitsList.length === 0) {
-          const sortedSubs = Array.isArray(unitItem.subQuestions)
-            ? [...unitItem.subQuestions].sort((a, b) => extractSubQuestionNumber(a) - extractSubQuestionNumber(b))
-            : [];
-          selectedUnitsList.push(Object.assign({}, unitItem, { unitCount: 1, subQuestions: sortedSubs }));
-          accumulatedQuestionCount += weight;
-        }
-        if (accumulatedQuestionCount >= targetUnitCount) break;
-      }
-
-      const subjPrefix = selectedSubject !== 'ALL' ? `${selectedSubject} / ` : '';
-      const rangeText = `${subjPrefix}${selectedUnits.join(', ')}`;
-      document.getElementById('quiz-container').innerHTML = '';
-
-      if (mode === 'print') renderPrintView(selectedUnitsList, selectedGrade, rangeText, accumulatedQuestionCount);
-      else renderInteractiveQuiz(selectedUnitsList, selectedGrade, rangeText, accumulatedQuestionCount);
-    }
-
     let currentAnswerableQuestions = [];
-    let interactiveSession = {
-      startTimeMs: Date.now(),
-      unitTotal: 0, total: 0, correct: 0, wrong: 0, answeredCount: 0,
-      rangeText: '', attemptedIds: new Set(), correctIds: new Set(), sessionWrongItems: []
-    };
+    let interactiveSession = { startTimeMs: Date.now(), total: 0, correct: 0, wrong: 0, answeredCount: 0, rangeText: '', sessionWrongItems: [], correctIds: [] };
 
-    function renderQuestionBlockHtml(q, qIndex, displayLabel, rangeText, isSubQuestion = false) {
-      let optsHtml = '';
-      ['A', 'B', 'C', 'D'].forEach(k => {
-        if (q.opts && q.opts[k]) {
-          const safeRange = String(rangeText || '').replace(/'/g, "\\'");
-          optsHtml += `
-            <label class="option-label-${qIndex} flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
-              <input type="radio" name="interactive_q_${qIndex}" value="${k}" onclick="handleOptionSelect(${qIndex}, '${k}', '${safeRange}')" class="mt-1.5 text-brand-600 focus:ring-brand-500">
-              <span class="text-slate-800 font-medium">${escapeHtmlText(k)}. ${makeWordsClickable(q.opts[k])}</span>
-            </label>
-          `;
-        }
-      });
+    function startQuiz(mode) {
+      const subj = document.querySelector('input[name="subject-option"]:checked')?.value || 'ALL';
+      const grade = document.querySelector('input[name="grade-option"]:checked')?.value;
+      const units = Array.from(document.querySelectorAll('input[name="unit-checkbox"]:checked')).map(cb => cb.value);
+      const count = parseInt(document.getElementById('question-count').value, 10) || 10;
+      if (!grade || units.length === 0) return alert('請選擇年級與至少一個單元！');
 
-      return `
-        <div class="${isSubQuestion ? 'bg-slate-50/70 p-5 rounded-2xl border border-slate-200 space-y-3' : 'bg-white p-7 rounded-3xl shadow-sm border border-slate-200 space-y-4'} quiz-card-interactive" id="card_${qIndex}" data-answered="false">
-          <div class="text-xs font-bold text-brand-600 uppercase tracking-wider">${escapeHtmlText(displayLabel)}</div>
-          <div class="text-lg font-bold text-slate-900">${makeWordsClickable(q.questionText)}</div>
-          <div class="space-y-2 pt-1">${optsHtml}</div>
-          <div id="feedback_${qIndex}" class="hidden p-4 rounded-2xl text-sm font-semibold mt-3"></div>
-        </div>
-      `;
-    }
+      const pool = questionUnits.filter(item => (subj === 'ALL' || item.subject === subj) && item.grade === grade && units.includes(item.unit));
+      if (pool.length === 0) return alert('找不到符合條件的題目！');
 
-    function renderInteractiveQuiz(unitsList, grade, rangeText, totalQuestionUnits = null) {
-      currentAnswerableQuestions = [];
-      document.getElementById('print-actions').classList.add('hidden');
+      const picked = [...pool].sort(() => 0.5 - Math.random()).slice(0, count);
+      const rangeText = `${subj !== 'ALL' ? subj + ' / ' : ''}${units.join(', ')}`;
+      document.getElementById('print-actions').classList.toggle('hidden', mode !== 'print');
       document.getElementById('quiz-finish-actions').classList.add('hidden');
 
-      const unitCountSum = totalQuestionUnits !== null ? totalQuestionUnits : sumUnitCount(unitsList);
-      let qCounter = 0;
-      let cardsHtml = '';
-
-      unitsList.forEach((item, unitIdx) => {
-        if (item.unitType === 'reading_group' || item.unitType === 'cloze_group') {
-          const groupTitle = item.unitType === 'cloze_group' ? '克漏字題組' : '閱讀題組';
-          const passageText = item.passage ? item.passage.questionText : '';
-          let subsHtml = '';
-          (item.subQuestions || []).forEach((sq, subIdx) => {
-            const currentIdx = qCounter++;
-            currentAnswerableQuestions.push(sq);
-            subsHtml += renderQuestionBlockHtml(sq, currentIdx, `第 ${unitIdx + 1} 題（1 題組）- 依序第 ${subIdx + 1} 小題`, rangeText, true);
-          });
-          cardsHtml += `
-            <div class="bg-white p-7 rounded-3xl shadow-sm border-2 border-brand-200 space-y-5">
-              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                <span class="text-sm font-black text-brand-700 bg-brand-50 px-3 py-1 rounded-full">📖 第 ${unitIdx + 1} 題（${groupTitle} #${item.id}｜1 題組｜共 ${(item.subQuestions || []).length} 小題依序作答）</span>
-                <span class="text-xs text-slate-500">${escapeHtmlText(item.subject ? item.subject + ' · ' : '')}${escapeHtmlText(item.unit || '')}</span>
-              </div>
-              <div class="bg-amber-50/60 p-5 rounded-2xl border border-amber-200/80 text-slate-900 article-content text-base leading-relaxed">${makeWordsClickable(passageText)}</div>
-              <div class="space-y-4">${subsHtml}</div>
-            </div>
-          `;
-        } else {
-          const q = item.question;
-          const currentIdx = qCounter++;
-          currentAnswerableQuestions.push(q);
-          cardsHtml += renderQuestionBlockHtml(q, currentIdx, `第 ${unitIdx + 1} 題（1 題）${item.subject ? ' · ' + item.subject : ''}`, rangeText, false);
-        }
-      });
-
-      interactiveSession = {
-        startTimeMs: Date.now(),
-        unitTotal: unitCountSum,
-        total: currentAnswerableQuestions.length,
-        correct: 0, wrong: 0, answeredCount: 0,
-        rangeText, attemptedIds: new Set(), correctIds: new Set(), sessionWrongItems: []
-      };
-
-      document.getElementById('quiz-container').innerHTML = `
-        <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200 mb-4 flex flex-wrap justify-between items-center gap-2">
-          <div class="font-bold text-slate-800">🎯 正在進行線上練習：${escapeHtmlText(grade)} (${escapeHtmlText(rangeText)})</div>
-          <div class="text-sm text-brand-600 font-bold">共 ${unitCountSum} 題（含 ${currentAnswerableQuestions.length} 小題作答）</div>
-        </div>
-      ` + cardsHtml;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function handleOptionSelect(idx, selectedKey, rangeText) {
-      const questionObj = currentAnswerableQuestions[idx] || {};
-      const correctAns = String(questionObj.answer || '').trim().toUpperCase();
-      const card = document.getElementById(`card_${idx}`);
-      if (!card || card.getAttribute('data-answered') === 'true') return;
-      card.setAttribute('data-answered', 'true');
-
-      if (!interactiveSession.total) {
-        interactiveSession.total = document.querySelectorAll('.quiz-card-interactive').length;
-        interactiveSession.unitTotal = interactiveSession.unitTotal || interactiveSession.total;
-        interactiveSession.rangeText = rangeText;
+      if (mode === 'print') {
+        renderPrintView(picked, grade, rangeText);
+        return;
       }
 
-      interactiveSession.answeredCount++;
-      interactiveSession.attemptedIds.add(questionObj.id || `q_${idx}`);
+      currentAnswerableQuestions = picked.map(p => p.question);
+      interactiveSession = { startTimeMs: Date.now(), total: picked.length, correct: 0, wrong: 0, answeredCount: 0, rangeText, sessionWrongItems: [], correctIds: [] };
+
+      const cardsHtml = picked.map((item, idx) => {
+        const q = item.question;
+        const optsHtml = ['A', 'B', 'C', 'D'].filter(k => q.opts[k]).map(k => `
+          <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+            <input type="radio" name="interactive_q_${idx}" value="${k}" onclick="handleOptionSelect(${idx}, '${k}')" class="mt-1.5 text-brand-600">
+            <span class="text-slate-800 font-medium">${k}. ${makeWordsClickable(q.opts[k])}</span>
+          </label>
+        `).join('');
+        return `
+          <div class="bg-white p-7 rounded-3xl shadow-sm border border-slate-200 space-y-4" id="card_${idx}" data-answered="false">
+            <div class="text-xs font-bold text-brand-600">第 ${idx + 1} 題 · ${escapeHtmlText(q.subject)} · ${escapeHtmlText(q.grade)} · ${escapeHtmlText(q.unit)}</div>
+            <div class="text-lg font-bold text-slate-900">${makeWordsClickable(q.questionText)}</div>
+            <div class="space-y-2">${optsHtml}</div>
+            <div id="feedback_${idx}" class="hidden p-4 rounded-2xl text-sm font-semibold mt-3"></div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('quiz-container').innerHTML = cardsHtml;
+    }
+
+    function handleOptionSelect(idx, selectedKey) {
+      const q = currentAnswerableQuestions[idx];
+      const card = document.getElementById(`card_${idx}`);
+      if (!q || !card || card.dataset.answered === 'true') return;
+      card.dataset.answered = 'true';
       document.querySelectorAll(`input[name="interactive_q_${idx}"]`).forEach(r => r.disabled = true);
 
+      const correctAns = normalizeAnswerKey(q.answer, q.opts);
       const feedback = document.getElementById(`feedback_${idx}`);
-      const expHtml = makeWordsClickable(questionObj.explanation || '無提供解析');
+      interactiveSession.answeredCount++;
 
       if (selectedKey === correctAns) {
         interactiveSession.correct++;
-        interactiveSession.correctIds.add(questionObj.id || `q_${idx}`);
-        feedback.innerHTML = `✅ 答對了！<br><span class="font-normal text-xs mt-1 block">{{解析}} ${expHtml}</span>`;
+        interactiveSession.correctIds.push(q.id);
+        feedback.innerHTML = `✅ 答對了！<br><span class="font-normal text-xs mt-1 block">{{解析}} ${makeWordsClickable(q.explanation || '無提供解析')}</span>`;
         feedback.className = "p-4 rounded-2xl text-sm font-semibold mt-3 bg-emerald-50 text-emerald-800 border border-emerald-200";
       } else {
         interactiveSession.wrong++;
-        feedback.innerHTML = `❌ 答錯了！正確答案是 [ ${escapeHtmlText(correctAns)} ]<br><span class="font-normal text-xs mt-1 block">{{解析}} ${expHtml}</span>`;
+        feedback.innerHTML = `❌ 答錯了！正確答案是 [ ${correctAns} ]<br><span class="font-normal text-xs mt-1 block">{{解析}} ${makeWordsClickable(q.explanation || '無提供解析')}</span>`;
         feedback.className = "p-4 rounded-2xl text-sm font-semibold mt-3 bg-red-50 text-red-800 border border-red-200";
-
-        const domQText = (card.querySelector('.text-lg.font-bold')?.textContent || '').trim();
-        const domOpts = {};
-        card.querySelectorAll('label').forEach(lbl => {
-          const inp = lbl.querySelector('input[type="radio"]');
-          const span = lbl.querySelector('span');
-          if (inp && span) {
-            const key = String(inp.value || '').trim().toUpperCase();
-            const fullTxt = String(span.textContent || '').trim();
-            domOpts[key] = fullTxt.replace(/^[A-Da-d][\.\)\s]+/, '').trim() || fullTxt;
-          }
-        });
-        const wrongItemRecord = {
-          id: questionObj.id || `q_${idx}`,
-          number: idx + 1,
-          subject: questionObj.subject || '',
-          grade: questionObj.grade || '',
-          unit: questionObj.unit || '',
-          questionText: String(questionObj.questionText || domQText || '').trim(),
-          opts: Object.assign({}, domOpts, questionObj.opts || {}),
-          answer: correctAns,
-          userAnswer: selectedKey,
-          explanation: questionObj.explanation || ''
-        };
-        interactiveSession.sessionWrongItems.push(wrongItemRecord);
-        if (!wrongQuestions.some(w => (w.id && wrongItemRecord.id && w.id === wrongItemRecord.id) || w.questionText === wrongItemRecord.questionText)) {
-          wrongQuestions.push(wrongItemRecord);
-        }
+        const wrongRec = { ...q, answer: correctAns, userAnswer: selectedKey };
+        interactiveSession.sessionWrongItems.push(wrongRec);
+        if (!wrongQuestions.some(w => w.questionText === q.questionText)) wrongQuestions.push(wrongRec);
       }
       feedback.classList.remove('hidden');
 
       if (interactiveSession.answeredCount === interactiveSession.total) {
-        const elapsedMinutes = Number(((Date.now() - (interactiveSession.startTimeMs || Date.now())) / 60000).toFixed(1));
-        recordQuizSession(
-          interactiveSession.total,
-          interactiveSession.correct,
-          interactiveSession.wrong,
-          interactiveSession.rangeText,
-          interactiveSession.sessionWrongItems,
-          Array.from(interactiveSession.attemptedIds),
-          Array.from(interactiveSession.correctIds),
-          elapsedMinutes
-        );
-        saveUserDataToLocal(true);
-
-        const finishActions = document.getElementById('quiz-finish-actions');
-        document.getElementById('quiz-score-summary').innerText = `題組數：${interactiveSession.unitTotal} 題（作答小題：${interactiveSession.total} 題）｜ 答對：${interactiveSession.correct} 題 ｜ 答錯：${interactiveSession.wrong} 題`;
-        finishActions.classList.remove('hidden');
-        setTimeout(() => finishActions.scrollIntoView({ behavior: 'smooth' }), 200);
-      }
-    }
-
-    function renderPrintView(unitsList, grade, rangeText, totalQuestionUnits = null) {
-      document.getElementById('print-actions').classList.remove('hidden');
-      document.getElementById('quiz-finish-actions').classList.add('hidden');
-      const unitCountSum = totalQuestionUnits !== null ? totalQuestionUnits : sumUnitCount(unitsList);
-      const answerEntries = [];
-
-      let html = `
-        <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-200 space-y-6">
-          <div class="text-center border-b pb-4">
-            <h1 class="text-2xl font-black text-slate-800">優華數位學習 — 專屬練習試卷</h1>
-            <p class="text-sm text-slate-500 mt-1">範圍：${escapeHtmlText(grade)} (${escapeHtmlText(rangeText)}) ｜ 共 ${unitCountSum} 題 ｜ 日期：${new Date().toLocaleDateString()}</p>
-          </div>
-          <div class="space-y-6">
-      `;
-
-      unitsList.forEach((item, unitIdx) => {
-        if (item.unitType === 'reading_group' || item.unitType === 'cloze_group') {
-          const groupTitle = item.unitType === 'cloze_group' ? '克漏字題組' : '閱讀題組';
-          const passageText = item.passage ? item.passage.questionText : '';
-          let subsHtml = '';
-          (item.subQuestions || []).forEach((sq, subIdx) => {
-            let optsHtml = '';
-            ['A', 'B', 'C', 'D'].forEach(k => {
-              if (sq.opts && sq.opts[k]) optsHtml += `<div class="text-slate-800 py-0.5">(${escapeHtmlText(k)}) ${makeWordsClickable(sq.opts[k])}</div>`;
-            });
-            answerEntries.push({ label: `第 ${unitIdx + 1}-${subIdx + 1} 題 (${sq.id})`, q: sq });
-            subsHtml += `<div class="space-y-1.5 p-4 rounded-xl bg-slate-50 border border-slate-200"><div class="font-bold text-slate-900">${unitIdx + 1}-${subIdx + 1}. ${makeWordsClickable(sq.questionText)}</div><div class="pl-4 space-y-1">${optsHtml}</div></div>`;
-          });
-          html += `<div class="space-y-3 card-box p-5 rounded-xl border border-slate-200"><div class="font-bold text-brand-700 text-base">📖 第 ${unitIdx + 1} 題（${groupTitle} #${escapeHtmlText(item.id)}｜1 題組）</div><div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200/80 text-slate-900 article-content text-base">${makeWordsClickable(passageText)}</div><div class="space-y-3 pt-1">${subsHtml}</div></div>`;
-        } else {
-          const q = item.question;
-          let optsHtml = '';
-          ['A', 'B', 'C', 'D'].forEach(k => {
-            if (q.opts && q.opts[k]) optsHtml += `<div class="text-slate-800 py-0.5">(${escapeHtmlText(k)}) ${makeWordsClickable(q.opts[k])}</div>`;
-          });
-          answerEntries.push({ label: `第 ${unitIdx + 1} 題`, q });
-          html += `<div class="space-y-2 card-box p-4 rounded-xl border border-slate-100"><div class="font-bold text-slate-900">${unitIdx + 1}. ${makeWordsClickable(q.questionText)}</div><div class="pl-4 space-y-1">${optsHtml}</div></div>`;
-        }
-      });
-
-      html += `</div><div class="page-break pt-6 border-t-2 border-dashed border-slate-300"><h2 class="text-xl font-bold text-slate-800 mb-4">📋 參考答案與精選解析</h2><div class="space-y-3 text-sm">`;
-      answerEntries.forEach(entry => {
-        html += `<div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><span class="font-bold text-brand-700">${escapeHtmlText(entry.label)}：答案 [ ${escapeHtmlText(entry.q.answer)} ]</span><div class="text-slate-600 mt-1">{{解析}} ${makeWordsClickable(entry.q.explanation || '無提供解析')}</div></div>`;
-      });
-      html += `</div></div></div>`;
-      document.getElementById('quiz-container').innerHTML = html;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function renderWrongNotebook() {
-      const container = document.getElementById('wrong-list-container');
-      if (wrongQuestions.length === 0) {
-        container.innerHTML = `<div class="bg-white p-8 rounded-3xl text-center text-slate-400">目前沒有錯題紀錄，太棒了！繼續保持！</div>`;
-        return;
-      }
-      let html = `<div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-200 space-y-6"><div class="text-center border-b pb-4"><h1 class="text-2xl font-black text-slate-800">優華數位學習 — 個人專屬錯題複習講義</h1><p class="text-sm text-slate-500 mt-1">收錄所有答錯的題目與完整選項解析 ｜ 日期：${new Date().toLocaleDateString()}</p></div><div class="space-y-6">`;
-      wrongQuestions.forEach((w, idx) => {
-        let optsHtml = '';
-        ['A', 'B', 'C', 'D'].forEach(k => {
-          if (w.opts && w.opts[k]) optsHtml += `<div class="text-slate-800 py-0.5">(${escapeHtmlText(k)}) ${makeWordsClickable(w.opts[k])}</div>`;
+        const now = new Date();
+        const ts = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')} ${now.toLocaleTimeString('zh-TW', { hour12: false })}`;
+        userLogs.push({
+          id: 'log_' + Date.now(),
+          timestamp: ts,
+          loginTime: sessionLoginTime || ts,
+          durationMinutes: Number(((Date.now() - interactiveSession.startTimeMs) / 60000).toFixed(1)),
+          range: interactiveSession.rangeText,
+          total: interactiveSession.total,
+          correct: interactiveSession.correct,
+          wrong: interactiveSession.wrong,
+          correctItems: interactiveSession.correctIds
         });
-        html += `<div class="space-y-3 card-box p-5 rounded-2xl border border-slate-200 bg-slate-50/50"><div class="flex justify-between items-center"><span class="text-xs font-bold text-red-600 uppercase">錯題 #${idx + 1} (${escapeHtmlText(w.subject ? w.subject + ' · ' : '')}${escapeHtmlText(w.grade || '綜合')} - ${escapeHtmlText(w.unit || '複習')})</span></div><div class="text-base font-bold text-slate-900">${makeWordsClickable(w.questionText)}</div><div class="pl-4 space-y-1">${optsHtml}</div><div class="p-3 bg-white rounded-xl border border-slate-200 mt-2 text-sm"><span class="font-bold text-brand-700">正確答案：[ ${escapeHtmlText(w.answer)} ]</span><div class="text-slate-600 mt-1">{{解析}} ${makeWordsClickable(w.explanation || '無提供解析')}</div></div></div>`;
+        saveUserDataToLocal(true);
+        renderDiaryStats(false);
+        document.getElementById('quiz-score-summary').innerText = `答對：${interactiveSession.correct} 題 ｜ 答錯：${interactiveSession.wrong} 題`;
+        document.getElementById('quiz-finish-actions').classList.remove('hidden');
+      }
+    }
+
+    function renderPrintView(picked, grade, rangeText) {
+      let html = `<div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-200 space-y-6"><h1 class="text-2xl font-black text-center">優華數位學習 — 練習試卷 (${escapeHtmlText(grade)} / ${escapeHtmlText(rangeText)})</h1>`;
+      picked.forEach((item, idx) => {
+        const q = item.question;
+        const opts = ['A', 'B', 'C', 'D'].filter(k => q.opts[k]).map(k => `<div>(${k}) ${escapeHtmlText(q.opts[k])}</div>`).join('');
+        html += `<div class="card-box p-4 rounded-xl border"><div class="font-bold">${idx + 1}. ${escapeHtmlText(q.questionText)}</div><div class="pl-4 mt-1">${opts}</div></div>`;
+      });
+      html += `<div class="page-break pt-6 border-t-2 border-dashed"><h2 class="text-xl font-bold mb-3">參考答案與解析</h2>`;
+      picked.forEach((item, idx) => {
+        const q = item.question;
+        html += `<div class="p-3 bg-slate-50 rounded-xl mb-2"><strong>第 ${idx + 1} 題：[ ${normalizeAnswerKey(q.answer, q.opts)} ]</strong><div>{{解析}} ${escapeHtmlText(q.explanation || '無')}</div></div>`;
       });
       html += `</div></div>`;
-      container.innerHTML = html;
+      document.getElementById('quiz-container').innerHTML = html;
     }
 
+    function renderDiaryStats(silent = false) {
+      if (!currentUser?.email) return;
+      const now = new Date();
+      const ym = `${now.getFullYear()}-${now.getMonth() + 1}`;
+      document.getElementById('diary-month-badge').innerText = `本月 (${now.getFullYear()}年${now.getMonth() + 1}月)`;
+      const totalCorrect = userLogs.reduce((s, l) => s + (l.correctItems?.length || l.correct || 0), 0);
+      document.getElementById('diary-correct-unique').innerText = `${totalCorrect} 題`;
+      document.getElementById('diary-level-badge').innerText = `🐶 本月累積答對 ${totalCorrect} 題`;
+
+      const rawT = JSON.parse(localStorage.getItem('yh_treasures_' + currentUser.email.toLowerCase()) || 'null');
+      const state = rawT ? { ...getDefaultTreasuresState(), ...rawT } : getDefaultTreasuresState();
+      const targetCnt = Math.min(Math.floor(totalCorrect / 50), 12);
+      const newly = [];
+      while (state.unlockedList.length < targetCnt) {
+        const avail = TREASURES.filter(t => !state.unlockedList.some(u => u.id === t.id));
+        if (!avail.length) break;
+        const picked = avail[Math.floor(Math.random() * avail.length)];
+        state.unlockedList.push(picked);
+        newly.push(picked);
+      }
+      saveTreasuresStateLocal(state);
+      if (newly.length && !silent) {
+        document.getElementById('unlocked-treasures-showcase').innerHTML = newly.map(i => `<div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4"><div class="text-4xl">${i.icon}</div><div class="font-black">${i.name}</div></div>`).join('');
+        document.getElementById('treasure-unlock-modal').classList.remove('hidden');
+      }
+      const unlockedIds = new Set(state.unlockedList.map(i => i.id));
+      document.getElementById('month-treasure-count').innerText = `已收集 ${unlockedIds.size} / 12`;
+      document.getElementById('month-treasure-grid').innerHTML = TREASURES.map(t => `<div class="p-3 rounded-2xl border text-center ${unlockedIds.has(t.id) ? 'bg-amber-50 border-amber-300' : 'bg-slate-100 opacity-45 grayscale'}"><div class="text-3xl">${t.icon}</div><div class="text-xs font-bold mt-1">${t.name}</div></div>`).join('');
+      document.getElementById('year-treasure-grid').innerHTML = `<div class="col-span-full text-xs text-slate-400 text-center py-2">跨月結算後的柯基寶物將自動永久存入年度榮譽殿堂！</div>`;
+    }
+
+    function closeTreasureModal() { document.getElementById('treasure-unlock-modal').classList.add('hidden'); }
+    function exportToWord(id, prefix) {
+      const el = document.getElementById(id);
+      if (!el?.innerHTML.trim()) return alert('目前沒有內容可下載');
+      const blob = new Blob(['\ufeff<html><meta charset="utf-8"><body>' + el.innerHTML + '</body></html>'], { type: 'application/msword' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${prefix}.doc`;
+      a.click();
+    }
+    async function exportToJPG(id, prefix) {
+      const el = document.getElementById(id);
+      if (!el?.innerHTML.trim()) return alert('目前沒有內容可匯出');
+      const canvas = await html2canvas(el, { scale: 2, backgroundColor: '#fff' });
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/jpeg', 0.92);
+      a.download = `${prefix}.jpg`;
+      a.click();
+    }
+    function renderWrongNotebook() {
+      const c = document.getElementById('wrong-list-container');
+      c.innerHTML = wrongQuestions.length ? wrongQuestions.map((w, i) => `<div class="bg-white p-6 rounded-3xl border space-y-2"><div class="text-xs font-bold text-red-600">錯題 #${i + 1} (${escapeHtmlText(w.subject)} · ${escapeHtmlText(w.grade)} · ${escapeHtmlText(w.unit)})</div><div class="font-bold">${escapeHtmlText(w.questionText)}</div><div class="text-sm text-brand-700">正確答案：[ ${escapeHtmlText(w.answer)} ]</div><div class="text-sm text-slate-600">{{解析}} ${escapeHtmlText(w.explanation || '無')}</div></div>`).join('') : '<div class="bg-white p-8 rounded-3xl text-center text-slate-400">目前沒有錯題紀錄！</div>';
+    }
     function renderVocabBank() {
-      const container = document.getElementById('vocab-list-container');
-      if (vocabBank.length === 0) {
-        container.innerHTML = `<div class="bg-white p-8 rounded-3xl text-center text-slate-400">尚無儲存的單字，在測驗中點擊單字即可加入！</div>`;
-        return;
-      }
-      container.innerHTML = vocabBank.map((v, idx) => {
-        const safeWord = String(v.word || '').replace(/'/g, "\\'");
-        return `<div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex justify-between items-center gap-4"><div class="space-y-1"><div class="flex items-center gap-2"><span class="text-lg font-bold text-brand-700">${escapeHtmlText(v.word)}</span><button onclick="speakWord('${safeWord}')" class="px-2.5 py-1 bg-brand-100 hover:bg-brand-200 text-brand-700 rounded-full text-xs font-bold">🔊 發音</button></div><div class="text-sm text-slate-600">${escapeHtmlText(v.definition)}</div></div><button onclick="removeVocab(${idx})" class="text-xs text-red-500 hover:text-red-700 font-bold px-3 py-1.5 rounded-lg border border-red-200">刪除</button></div>`;
-      }).join('');
+      const c = document.getElementById('vocab-list-container');
+      c.innerHTML = vocabBank.length ? vocabBank.map((v, i) => `<div class="bg-white p-5 rounded-2xl border flex justify-between items-center"><div><div class="font-bold text-brand-700">${escapeHtmlText(v.word)}</div><div class="text-sm text-slate-600">${escapeHtmlText(v.definition)}</div></div><button onclick="vocabBank.splice(${i},1);saveUserDataToLocal(true);renderVocabBank();" class="text-xs text-red-500 border border-red-200 px-3 py-1.5 rounded-lg">刪除</button></div>`).join('') : '<div class="bg-white p-8 rounded-3xl text-center text-slate-400">尚無儲存單字</div>';
     }
-
-    function removeVocab(idx) {
-      vocabBank.splice(idx, 1);
-      saveUserDataToLocal(true);
-      renderVocabBank();
-      updateVocabBadge();
-    }
-
-    function clearWrongQuestions() {
-      if (confirm('確定要清空所有錯題嗎？')) {
-        wrongQuestions = [];
-        saveUserDataToLocal(true);
-        renderWrongNotebook();
-        updateWrongBadge();
-      }
-    }
-
-    function startWrongPractice() {
-      if (wrongQuestions.length === 0) return alert('目前沒有錯題可以練習！');
-      const wrongUnits = wrongQuestions.map(q => ({
-        unitType: 'single', unitCount: 1, id: q.id,
-        subject: q.subject || '', grade: q.grade || '', unit: q.unit || '', question: q
-      }));
-      switchTab('quiz');
-      renderInteractiveQuiz(wrongUnits, '錯題本特訓', '個人錯題複習');
-    }
-
+    function clearWrongQuestions() { if (confirm('確定清空錯題？')) { wrongQuestions = []; saveUserDataToLocal(true); renderWrongNotebook(); } }
+    function startWrongPractice() { if (!wrongQuestions.length) return alert('沒有錯題！'); switchTab('quiz'); rawQuestions = wrongQuestions; questionUnits = buildQuestionUnits(rawQuestions); startQuiz('online'); }
     function closeVocabPanel() { document.getElementById('vocab-card-panel').classList.add('hidden'); }
-
-    function confirmAddVocab() {
-      if (!activeSelectedWord) return;
-      const defToSave = (!activeWordDefinition || activeWordDefinition === '查詢中文中...' || activeWordDefinition === '查詢中...')
-        ? '已加入個人單字庫' : activeWordDefinition;
-      if (!vocabBank.some(v => v.word.toLowerCase() === activeSelectedWord.toLowerCase())) {
-        vocabBank.push({ word: activeSelectedWord, definition: defToSave });
-        saveUserDataToLocal(true);
-        updateVocabBadge();
-        alert(`已成功將 "${activeSelectedWord}" 加入您的單字庫！`);
-      } else {
-        alert(`"${activeSelectedWord}" 已經在您的單字庫中囉！`);
-      }
-      closeVocabPanel();
-    }
-
-    function speakActiveWord() { if (activeSelectedWord) speakWord(activeSelectedWord); }
-
+    function confirmAddVocab() { if (!activeSelectedWord) return; vocabBank.push({ word: activeSelectedWord, definition: activeWordDefinition }); saveUserDataToLocal(true); updateVocabBadge(); closeVocabPanel(); }
+    function speakActiveWord() { speakWord(activeSelectedWord); }
     function showStatus(msg, type) {
       const box = document.getElementById('status-msg');
       box.innerText = msg;
-      box.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'border-emerald-200', 'bg-amber-50', 'text-amber-800', 'border-amber-200', 'bg-red-50', 'text-red-800', 'border-red-200');
-      if (type === 'success') box.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
-      else if (type === 'info') box.classList.add('bg-amber-50', 'text-amber-800', 'border-amber-200');
-      else box.classList.add('bg-red-50', 'text-red-800', 'border-red-200');
+      box.className = `p-4 rounded-2xl text-base border no-print ${type === 'success' ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : type === 'info' ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-red-50 text-red-800 border-red-200'}`;
     }
-
-    function switchTab(tabName) {
-      document.getElementById('tab-admin').classList.add('hidden');
-      document.getElementById('tab-quiz').classList.add('hidden');
-      document.getElementById('tab-wrong').classList.add('hidden');
-      document.getElementById('tab-vocab-bank').classList.add('hidden');
-      if (tabName === 'quiz') document.getElementById('tab-quiz').classList.remove('hidden');
-      else if (tabName === 'wrong-notebook') { document.getElementById('tab-wrong').classList.remove('hidden'); renderWrongNotebook(); }
-      else if (tabName === 'vocab-bank') { document.getElementById('tab-vocab-bank').classList.remove('hidden'); renderVocabBank(); }
+    function switchTab(tab) {
+      ['tab-admin', 'tab-quiz', 'tab-wrong', 'tab-vocab-bank'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      if (tab === 'quiz') document.getElementById('tab-quiz').classList.remove('hidden');
+      if (tab === 'wrong-notebook') { document.getElementById('tab-wrong').classList.remove('hidden'); renderWrongNotebook(); }
+      if (tab === 'vocab-bank') { document.getElementById('tab-vocab-bank').classList.remove('hidden'); renderVocabBank(); }
     }
-
     function updateWrongBadge() {
-      const badge = document.getElementById('wrong-count-badge');
-      if (wrongQuestions.length > 0) { badge.innerText = `${wrongQuestions.length} 題`; badge.classList.remove('hidden'); }
-      else badge.classList.add('hidden');
+      const b = document.getElementById('wrong-count-badge');
+      b.innerText = `${wrongQuestions.length} 題`;
+      b.classList.toggle('hidden', wrongQuestions.length === 0);
     }
-
     function updateVocabBadge() { document.getElementById('vocab-count-badge').innerText = vocabBank.length; }
   </script>
 </body>
