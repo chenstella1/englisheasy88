@@ -208,17 +208,6 @@
             </div>
           </div>
 
-          <!-- 科目／年級／類別題數總覽 -->
-          <div class="md:col-span-12 pt-4 border-t border-slate-100 space-y-2">
-            <div class="flex items-center justify-between">
-              <label class="block text-sm font-semibold text-slate-600 uppercase tracking-wider">📊 科目／年級／類別題數總覽</label>
-              <span id="breakdown-total-badge" class="text-xs font-bold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-full">共 0 題</span>
-            </div>
-            <div id="question-breakdown-panel" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm space-y-2 max-h-60 overflow-y-auto">
-              <span class="text-slate-400 text-xs">同步題庫後顯示各科目、年級與類別題數</span>
-            </div>
-          </div>
-
           <div class="md:col-span-12 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-4">
             <label class="block text-sm font-semibold text-slate-600 uppercase tracking-wider">目標題數：</label>
             <input type="number" id="question-count" value="10" min="1" max="100" class="w-32 border-slate-200 rounded-xl text-base p-2.5 border font-medium">
@@ -308,7 +297,7 @@
 
   <script>
     const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwMdxHLGds4h1ZliXWFY_yLby8S1N-7BOcBLGm3a29wV-vnc40E-90OY1B2Vgl4St3D/exec';
-    const SNAPSHOT_KEY = 'yh_questions_snapshot_v20';
+    const SNAPSHOT_KEY = 'yh_questions_snapshot_v21';
     const ADMIN_EMAIL = 'yhstella2@gmail.com';
     const ADMIN_PASS = 'a18177300';
     const STUDENT_PASS = '1155665';
@@ -416,7 +405,7 @@
       if (email !== ADMIN_EMAIL && pass !== STUDENT_PASS && pass !== ADMIN_PASS) { errBox.textContent = '通關密碼錯誤'; errBox.classList.remove('hidden'); return; }
       currentUser = { email };
       sessionLoginTime = new Date().toLocaleString('zh-TW', { hour12: false });
-      localStorage.setItem('yh_user_v20', JSON.stringify(currentUser));
+      localStorage.setItem('yh_user_v21', JSON.stringify(currentUser));
       document.getElementById('login-modal').classList.add('hidden');
       document.getElementById('user-status').innerText = `👤 ${email}`;
       if (email === ADMIN_EMAIL) {
@@ -428,7 +417,7 @@
       }
     }
 
-    function logout() { localStorage.removeItem('yh_user_v20'); location.reload(); }
+    function logout() { localStorage.removeItem('yh_user_v21'); location.reload(); }
 
     function loadLocalUserData() {
       const saved = JSON.parse(localStorage.getItem('yh_student_' + currentUser.email) || 'null');
@@ -440,7 +429,6 @@
         wrongQuestions = saved.wrongs || [];
         vocabBank = saved.vocab || [];
       }
-      // 遷移舊版寶物紀錄到按月保存的結構
       const newKey = 'yh_treasures_v2_' + currentUser.email;
       const oldKey = 'yh_treasures_' + currentUser.email;
       if (!localStorage.getItem(newKey) && localStorage.getItem(oldKey)) {
@@ -496,59 +484,17 @@
 
         localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(rawQuestions));
         initSubjectFilter();
-        renderBreakdownPanel();
         showStatus(`題庫同步成功！共 ${rawQuestions.length} 題。`, 'success');
       } catch (err) {
         const snap = JSON.parse(localStorage.getItem(SNAPSHOT_KEY) || '[]');
         if (snap.length) {
           rawQuestions = snap;
           initSubjectFilter();
-          renderBreakdownPanel();
           showStatus(`連線逾時，已載入本機快照共 ${rawQuestions.length} 題。`, 'info');
         } else {
           showStatus(`題庫讀取失敗：${err.message}`, 'error');
         }
       }
-    }
-
-    function renderBreakdownPanel() {
-      const panel = document.getElementById('question-breakdown-panel');
-      const badge = document.getElementById('breakdown-total-badge');
-      badge.innerText = `共 ${rawQuestions.length} 題`;
-      if (!rawQuestions.length) {
-        panel.innerHTML = '<span class="text-slate-400 text-xs">目前沒有題目資料</span>';
-        return;
-      }
-
-      const map = new Map();
-      for (const q of rawQuestions) {
-        const subj = q.subject || '未分類';
-        const grade = q.grade || '未分年級';
-        const unit = q.unit || '未分主題';
-        if (!map.has(subj)) map.set(subj, { total: 0, grades: new Map() });
-        const sObj = map.get(subj);
-        sObj.total++;
-        if (!sObj.grades.has(grade)) sObj.grades.set(grade, { total: 0, units: new Map() });
-        const gObj = sObj.grades.get(grade);
-        gObj.total++;
-        gObj.units.set(unit, (gObj.units.get(unit) || 0) + 1);
-      }
-
-      panel.innerHTML = [...map.entries()].map(([subj, sObj]) => {
-        const gradeHtml = [...sObj.grades.entries()].map(([grade, gObj]) => {
-          const unitTags = [...gObj.units.entries()]
-            .map(([unit, cnt]) => `<span class="inline-block bg-white border border-slate-200 rounded-lg px-2 py-0.5 text-xs text-slate-700">${escapeHtml(unit)}：<strong>${cnt}</strong></span>`)
-            .join(' ');
-          return `<div class="pl-3 border-l-2 border-brand-200 space-y-1">
-            <div class="text-xs font-bold text-slate-700">${escapeHtml(grade)}（${gObj.total} 題）</div>
-            <div class="flex flex-wrap gap-1.5">${unitTags}</div>
-          </div>`;
-        }).join('');
-        return `<div class="bg-white rounded-xl p-3 border border-slate-200 space-y-2">
-          <div class="font-bold text-brand-700 text-sm">${escapeHtml(subj)}（${sObj.total} 題）</div>
-          <div class="space-y-2">${gradeHtml}</div>
-        </div>`;
-      }).join('');
     }
 
     function initSubjectFilter() {
@@ -747,7 +693,6 @@
       switchTab('quiz');
       rawQuestions = wrongQuestions;
       initSubjectFilter();
-      renderBreakdownPanel();
       startQuiz('online');
     }
     function switchTab(tab) {
@@ -783,7 +728,7 @@
     }
 
     window.onload = () => {
-      const u = JSON.parse(localStorage.getItem('yh_user_v20') || 'null');
+      const u = JSON.parse(localStorage.getItem('yh_user_v21') || 'null');
       if (u?.email) {
         currentUser = u;
         sessionLoginTime = new Date().toLocaleString('zh-TW', { hour12: false });
