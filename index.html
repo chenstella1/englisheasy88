@@ -71,7 +71,7 @@
         <h3 class="text-2xl font-black text-slate-800 pt-1">恭喜獲得新柯基寶物！</h3>
       </div>
       <div id="unlocked-treasures-showcase" class="flex flex-wrap justify-center gap-3 py-2 relative"></div>
-      <p class="text-sm text-slate-500 relative">已自動收進您的「本月寶物區」，繼續刷題收集全套 12 款可愛柯基吧！</p>
+      <p class="text-sm text-slate-500 relative">已自動收進您的「本月寶物區」與「歷月收藏」，繼續刷題收集全套 12 款可愛柯基吧！</p>
       <button onclick="closeTreasureModal()" class="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold py-3.5 rounded-2xl shadow-lg transition-all text-base relative">
         太棒了，收下柯基！ 🐶✨
       </button>
@@ -106,7 +106,7 @@
           <div class="space-y-3">
             <div class="text-4xl">📊</div>
             <h2 class="text-xl font-bold text-slate-800">管理者雲端成績總覽</h2>
-            <p class="text-sm text-slate-500">學生的所有刷題紀錄已自動連結至您的 Google 試算表中的 <strong class="text-brand-700">練習紀錄 / StudentData</strong> 分頁。</p>
+            <p class="text-sm text-slate-500">學生的所有刷題紀錄已自動連結至您的 Google 試算表中的 <strong class="text-brand-700">練習紀錄 / StudentData</strong> 分頁（刪除試算表列不會影響學生前台紀錄）。</p>
           </div>
           <div class="pt-2">
             <a href="https://docs.google.com/spreadsheets/d/1RkmaR4D_JgSlDirq6ayIKILnbrIKGqLfHasZu0TOdNs/edit?gid=0#gid=0" target="_blank" class="inline-block bg-brand-600 hover:bg-brand-700 text-white font-bold px-5 py-3 rounded-xl shadow transition-colors text-base">
@@ -149,7 +149,7 @@
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
-            <div class="text-xs text-slate-500 font-semibold uppercase">歷史總答對題數 (累積不歸零)</div>
+            <div class="text-xs text-slate-500 font-semibold uppercase">歷史總答對題數 (本機永久保留，不受 Sheet 刪列影響)</div>
             <div id="diary-correct-unique" class="text-2xl font-black text-brand-700 mt-1">0 題</div>
           </div>
           <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200">
@@ -158,13 +158,20 @@
             <div class="text-[11px] text-amber-600 mt-1 font-medium">累積答對滿 50 題隨機解鎖第一款柯基（累進解鎖 12 款可愛柯基）</div>
           </div>
         </div>
-        <div class="pt-4 border-t border-slate-100 space-y-4">
+        <div class="pt-4 border-t border-slate-100 space-y-5">
           <div>
             <h4 class="text-sm font-bold text-slate-800 mb-2 flex items-center justify-between">
               <span>🐶 本月寶物區 (每滿 50 題隨機解鎖 1 款，共 12 款可愛柯基)</span>
               <span id="month-treasure-count" class="text-xs text-brand-600 font-normal">已收集 0 / 12</span>
             </h4>
             <div id="month-treasure-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5"></div>
+          </div>
+          <div>
+            <h4 class="text-sm font-bold text-slate-800 mb-2 flex items-center justify-between">
+              <span>📅 歷月可愛圖收藏 (保留過去幾個月紀錄，例如 11 月拿到幾款)</span>
+              <span id="history-month-summary" class="text-xs text-slate-500 font-normal">尚無歷史月份</span>
+            </h4>
+            <div id="history-treasure-months" class="space-y-2.5"></div>
           </div>
         </div>
       </section>
@@ -200,6 +207,18 @@
               <span class="text-slate-400 text-xs">請先選擇年級</span>
             </div>
           </div>
+
+          <!-- 科目／年級／類別題數總覽 -->
+          <div class="md:col-span-12 pt-4 border-t border-slate-100 space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="block text-sm font-semibold text-slate-600 uppercase tracking-wider">📊 科目／年級／類別題數總覽</label>
+              <span id="breakdown-total-badge" class="text-xs font-bold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-full">共 0 題</span>
+            </div>
+            <div id="question-breakdown-panel" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm space-y-2 max-h-60 overflow-y-auto">
+              <span class="text-slate-400 text-xs">同步題庫後顯示各科目、年級與類別題數</span>
+            </div>
+          </div>
+
           <div class="md:col-span-12 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-4">
             <label class="block text-sm font-semibold text-slate-600 uppercase tracking-wider">目標題數：</label>
             <input type="number" id="question-count" value="10" min="1" max="100" class="w-32 border-slate-200 rounded-xl text-base p-2.5 border font-medium">
@@ -289,7 +308,7 @@
 
   <script>
     const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwMdxHLGds4h1ZliXWFY_yLby8S1N-7BOcBLGm3a29wV-vnc40E-90OY1B2Vgl4St3D/exec';
-    const SNAPSHOT_KEY = 'yh_questions_snapshot_v19';
+    const SNAPSHOT_KEY = 'yh_questions_snapshot_v20';
     const ADMIN_EMAIL = 'yhstella2@gmail.com';
     const ADMIN_PASS = 'a18177300';
     const STUDENT_PASS = '1155665';
@@ -316,6 +335,12 @@
     let interactiveSession = { startTimeMs: Date.now(), total: 0, correct: 0, wrong: 0, answeredCount: 0, rangeText: '', sessionWrongItems: [], correctIds: [] };
 
     const escapeHtml = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+    function getMonthKey(dateObj = new Date()) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      return `${y}-${m}`;
+    }
 
     function pickField(obj, keys) {
       for (const k of keys) {
@@ -391,7 +416,7 @@
       if (email !== ADMIN_EMAIL && pass !== STUDENT_PASS && pass !== ADMIN_PASS) { errBox.textContent = '通關密碼錯誤'; errBox.classList.remove('hidden'); return; }
       currentUser = { email };
       sessionLoginTime = new Date().toLocaleString('zh-TW', { hour12: false });
-      localStorage.setItem('yh_user_v19', JSON.stringify(currentUser));
+      localStorage.setItem('yh_user_v20', JSON.stringify(currentUser));
       document.getElementById('login-modal').classList.add('hidden');
       document.getElementById('user-status').innerText = `👤 ${email}`;
       if (email === ADMIN_EMAIL) {
@@ -403,11 +428,26 @@
       }
     }
 
-    function logout() { localStorage.removeItem('yh_user_v19'); location.reload(); }
+    function logout() { localStorage.removeItem('yh_user_v20'); location.reload(); }
 
     function loadLocalUserData() {
       const saved = JSON.parse(localStorage.getItem('yh_student_' + currentUser.email) || 'null');
-      if (saved) { userLogs = saved.logs || []; wrongQuestions = saved.wrongs || []; vocabBank = saved.vocab || []; }
+      if (saved) {
+        userLogs = (saved.logs || []).map(l => ({
+          ...l,
+          monthKey: l.monthKey || getMonthKey(new Date((l.timestamp || '').replace(/\//g, '-')))
+        }));
+        wrongQuestions = saved.wrongs || [];
+        vocabBank = saved.vocab || [];
+      }
+      // 遷移舊版寶物紀錄到按月保存的結構
+      const newKey = 'yh_treasures_v2_' + currentUser.email;
+      const oldKey = 'yh_treasures_' + currentUser.email;
+      if (!localStorage.getItem(newKey) && localStorage.getItem(oldKey)) {
+        const oldState = JSON.parse(localStorage.getItem(oldKey) || '{"unlockedList":[]}');
+        const curMonth = getMonthKey();
+        localStorage.setItem(newKey, JSON.stringify({ byMonth: { [curMonth]: oldState.unlockedList || [] } }));
+      }
       updateBadges();
       renderDiary(true);
     }
@@ -456,17 +496,59 @@
 
         localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(rawQuestions));
         initSubjectFilter();
+        renderBreakdownPanel();
         showStatus(`題庫同步成功！共 ${rawQuestions.length} 題。`, 'success');
       } catch (err) {
         const snap = JSON.parse(localStorage.getItem(SNAPSHOT_KEY) || '[]');
         if (snap.length) {
           rawQuestions = snap;
           initSubjectFilter();
+          renderBreakdownPanel();
           showStatus(`連線逾時，已載入本機快照共 ${rawQuestions.length} 題。`, 'info');
         } else {
           showStatus(`題庫讀取失敗：${err.message}`, 'error');
         }
       }
+    }
+
+    function renderBreakdownPanel() {
+      const panel = document.getElementById('question-breakdown-panel');
+      const badge = document.getElementById('breakdown-total-badge');
+      badge.innerText = `共 ${rawQuestions.length} 題`;
+      if (!rawQuestions.length) {
+        panel.innerHTML = '<span class="text-slate-400 text-xs">目前沒有題目資料</span>';
+        return;
+      }
+
+      const map = new Map();
+      for (const q of rawQuestions) {
+        const subj = q.subject || '未分類';
+        const grade = q.grade || '未分年級';
+        const unit = q.unit || '未分主題';
+        if (!map.has(subj)) map.set(subj, { total: 0, grades: new Map() });
+        const sObj = map.get(subj);
+        sObj.total++;
+        if (!sObj.grades.has(grade)) sObj.grades.set(grade, { total: 0, units: new Map() });
+        const gObj = sObj.grades.get(grade);
+        gObj.total++;
+        gObj.units.set(unit, (gObj.units.get(unit) || 0) + 1);
+      }
+
+      panel.innerHTML = [...map.entries()].map(([subj, sObj]) => {
+        const gradeHtml = [...sObj.grades.entries()].map(([grade, gObj]) => {
+          const unitTags = [...gObj.units.entries()]
+            .map(([unit, cnt]) => `<span class="inline-block bg-white border border-slate-200 rounded-lg px-2 py-0.5 text-xs text-slate-700">${escapeHtml(unit)}：<strong>${cnt}</strong></span>`)
+            .join(' ');
+          return `<div class="pl-3 border-l-2 border-brand-200 space-y-1">
+            <div class="text-xs font-bold text-slate-700">${escapeHtml(grade)}（${gObj.total} 題）</div>
+            <div class="flex flex-wrap gap-1.5">${unitTags}</div>
+          </div>`;
+        }).join('');
+        return `<div class="bg-white rounded-xl p-3 border border-slate-200 space-y-2">
+          <div class="font-bold text-brand-700 text-sm">${escapeHtml(subj)}（${sObj.total} 題）</div>
+          <div class="space-y-2">${gradeHtml}</div>
+        </div>`;
+      }).join('');
     }
 
     function initSubjectFilter() {
@@ -488,18 +570,21 @@
     function initGradeFilter() {
       const pool = getSubPool();
       const grades = [...new Set(pool.map(q => q.grade))];
-      document.getElementById('grade-radioes').innerHTML = grades.map((g, i) =>
-        `<label class="flex items-center gap-2 p-2.5 rounded-xl border cursor-pointer"><input type="radio" name="grade-option" value="${escapeHtml(g)}" ${i===0?'checked':''} onchange="initUnitFilter()"><span>${escapeHtml(g)}</span></label>`
-      ).join('');
+      document.getElementById('grade-radioes').innerHTML = grades.map((g, i) => {
+        const cnt = pool.filter(q => q.grade === g).length;
+        return `<label class="flex items-center gap-2 p-2.5 rounded-xl border cursor-pointer"><input type="radio" name="grade-option" value="${escapeHtml(g)}" ${i===0?'checked':''} onchange="initUnitFilter()"><span>${escapeHtml(g)} (${cnt})</span></label>`;
+      }).join('');
       initUnitFilter();
     }
 
     function initUnitFilter() {
       const g = document.querySelector('input[name="grade-option"]:checked')?.value;
-      const units = [...new Set(getSubPool().filter(q => q.grade === g).map(q => q.unit))];
-      document.getElementById('category-checkboxes').innerHTML = units.map(u =>
-        `<label class="flex items-center gap-2 p-2 rounded-lg cursor-pointer"><input type="checkbox" name="unit-checkbox" value="${escapeHtml(u)}" checked><span>${escapeHtml(u)}</span></label>`
-      ).join('');
+      const pool = getSubPool().filter(q => q.grade === g);
+      const units = [...new Set(pool.map(q => q.unit))];
+      document.getElementById('category-checkboxes').innerHTML = units.map(u => {
+        const cnt = pool.filter(q => q.unit === u).length;
+        return `<label class="flex items-center gap-2 p-2 rounded-lg cursor-pointer"><input type="checkbox" name="unit-checkbox" value="${escapeHtml(u)}" checked><span>${escapeHtml(u)} (${cnt})</span></label>`;
+      }).join('');
     }
 
     function toggleAllCategories(v) { document.querySelectorAll('input[name="unit-checkbox"]').forEach(c => c.checked = v); }
@@ -567,8 +652,9 @@
 
       if (interactiveSession.answeredCount === interactiveSession.total) {
         const mins = Number(((Date.now() - interactiveSession.startTimeMs) / 60000).toFixed(1));
-        const ts = new Date().toLocaleString('zh-TW', { hour12: false });
-        userLogs.push({ timestamp: ts, total: interactiveSession.total, correct: interactiveSession.correct, wrong: interactiveSession.wrong, correctItems: interactiveSession.correctIds });
+        const now = new Date();
+        const ts = now.toLocaleString('zh-TW', { hour12: false });
+        userLogs.push({ timestamp: ts, monthKey: getMonthKey(now), total: interactiveSession.total, correct: interactiveSession.correct, wrong: interactiveSession.wrong, correctItems: interactiveSession.correctIds });
         saveLocalAndSync({
           action: 'logStudentRecord',
           student: currentUser.email.split('@')[0],
@@ -588,29 +674,62 @@
 
     function renderDiary(silent) {
       const now = new Date();
+      const curMonth = getMonthKey(now);
       document.getElementById('diary-month-badge').innerText = `本月 (${now.getFullYear()}年${now.getMonth() + 1}月)`;
+
       const totalCorrect = userLogs.reduce((s, l) => s + (l.correctItems?.length || l.correct || 0), 0);
+      const curMonthCorrect = userLogs
+        .filter(l => (l.monthKey || getMonthKey(new Date((l.timestamp || '').replace(/\//g, '-')))) === curMonth)
+        .reduce((s, l) => s + (l.correctItems?.length || l.correct || 0), 0);
+
       document.getElementById('diary-correct-unique').innerText = `${totalCorrect} 題`;
-      document.getElementById('diary-level-badge').innerText = `🐶 本月累積答對 ${totalCorrect} 題`;
-      const key = 'yh_treasures_' + currentUser.email;
-      const state = JSON.parse(localStorage.getItem(key) || '{"unlockedList":[]}');
-      const target = Math.min(Math.floor(totalCorrect / 50), 12);
+      document.getElementById('diary-level-badge').innerText = `🐶 本月累積答對 ${curMonthCorrect} 題（歷史 ${totalCorrect} 題）`;
+
+      const key = 'yh_treasures_v2_' + currentUser.email;
+      const state = JSON.parse(localStorage.getItem(key) || '{"byMonth":{}}');
+      state.byMonth = state.byMonth || {};
+      const curList = state.byMonth[curMonth] || [];
+
+      const target = Math.min(Math.floor(curMonthCorrect / 50), 12);
       const newly = [];
-      while (state.unlockedList.length < target) {
-        const avail = TREASURES.filter(t => !state.unlockedList.some(u => u.id === t.id));
+      while (curList.length < target) {
+        const avail = TREASURES.filter(t => !curList.some(u => u.id === t.id));
         if (!avail.length) break;
         const picked = avail[Math.floor(Math.random() * avail.length)];
-        state.unlockedList.push(picked);
+        curList.push(picked);
         newly.push(picked);
       }
+      state.byMonth[curMonth] = curList;
       localStorage.setItem(key, JSON.stringify(state));
+
       if (newly.length && !silent) {
         document.getElementById('unlocked-treasures-showcase').innerHTML = newly.map(i => `<div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4"><div class="text-4xl">${i.icon}</div><div class="font-black">${i.name}</div></div>`).join('');
         document.getElementById('treasure-unlock-modal').classList.remove('hidden');
       }
-      const ids = new Set(state.unlockedList.map(i => i.id));
+
+      const ids = new Set(curList.map(i => i.id));
       document.getElementById('month-treasure-count').innerText = `已收集 ${ids.size} / 12`;
       document.getElementById('month-treasure-grid').innerHTML = TREASURES.map(t => `<div class="p-3 rounded-2xl border text-center ${ids.has(t.id)?'bg-amber-50 border-amber-300':'bg-slate-100 opacity-45 grayscale'}"><div class="text-3xl">${t.icon}</div><div class="text-xs font-bold mt-1">${t.name}</div></div>`).join('');
+
+      const pastMonths = Object.keys(state.byMonth).filter(m => m !== curMonth).sort().reverse();
+      const historyBox = document.getElementById('history-treasure-months');
+      const historySummary = document.getElementById('history-month-summary');
+      if (!pastMonths.length) {
+        historySummary.innerText = '尚無歷史月份';
+        historyBox.innerHTML = '<div class="text-xs text-slate-400 bg-slate-50 p-3 rounded-xl border border-slate-100">切換到下一個月份後，這裡會自動保留過去幾個月拿到的可愛柯基。</div>';
+      } else {
+        historySummary.innerText = `共 ${pastMonths.length} 個歷史月份`;
+        historyBox.innerHTML = pastMonths.map(m => {
+          const list = state.byMonth[m] || [];
+          const badges = list.length
+            ? list.map(t => `<span class="inline-flex items-center gap-1 bg-amber-50 border border-amber-200 rounded-lg px-2 py-1 text-xs font-bold">${t.icon} ${escapeHtml(t.name)}</span>`).join(' ')
+            : '<span class="text-xs text-slate-400">當月未解鎖</span>';
+          return `<div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1.5">
+            <div class="text-xs font-bold text-slate-700">${escapeHtml(m)}（拿到 ${list.length} / 12 款）</div>
+            <div class="flex flex-wrap gap-1.5">${badges}</div>
+          </div>`;
+        }).join('');
+      }
     }
 
     function closeTreasureModal() { document.getElementById('treasure-unlock-modal').classList.add('hidden'); }
@@ -628,6 +747,7 @@
       switchTab('quiz');
       rawQuestions = wrongQuestions;
       initSubjectFilter();
+      renderBreakdownPanel();
       startQuiz('online');
     }
     function switchTab(tab) {
@@ -663,7 +783,7 @@
     }
 
     window.onload = () => {
-      const u = JSON.parse(localStorage.getItem('yh_user_v19') || 'null');
+      const u = JSON.parse(localStorage.getItem('yh_user_v20') || 'null');
       if (u?.email) {
         currentUser = u;
         sessionLoginTime = new Date().toLocaleString('zh-TW', { hour12: false });
