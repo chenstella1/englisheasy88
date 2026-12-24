@@ -110,9 +110,6 @@
         <a href="reading-workshop.html" target="_blank" rel="noopener noreferrer" class="text-sm font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 px-3 py-1 rounded-full shadow-sm transition-colors">
           互動閱讀練習
         </a>
-        <a href="traditionalchinese.html" target="_blank" rel="noopener noreferrer" class="text-sm font-bold bg-sky-100 hover:bg-white text-sky-950 px-3 py-1 rounded-full shadow-sm transition-colors">
-          文言文加強區
-        </a>
         <button id="nav-vocab-btn" onclick="switchTab('vocab-bank')" class="text-sm font-bold hover:underline">我的單字庫 <span id="vocab-count-badge" class="bg-amber-400 text-slate-900 px-1.5 py-0.2 rounded-full text-xs">0</span></button>
         <button onclick="logout()" class="text-sm text-brand-100 hover:text-white underline">登出</button>
       </div>
@@ -124,7 +121,7 @@
 
     <!-- 管理者介面 (Admin Dashboard) -->
     <div id="tab-admin" class="hidden space-y-6">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="bg-white p-7 rounded-3xl shadow-sm border border-slate-200 text-center space-y-3 flex flex-col justify-between">
           <div class="space-y-3">
             <div class="text-4xl">📊</div>
@@ -148,20 +145,6 @@
           <div class="pt-2 flex flex-wrap justify-center gap-2">
             <a href="reading-workshop.html" target="_blank" rel="noopener noreferrer" class="inline-block bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-5 py-3 rounded-xl shadow transition-colors text-base">
               🚀 開啟互動閱讀練習管理介面
-            </a>
-          </div>
-        </div>
-
-        <!-- 文言文加強區卡片 -->
-        <div class="bg-white p-7 rounded-3xl shadow-sm border-2 border-sky-300 text-center space-y-3 flex flex-col justify-between">
-          <div class="space-y-3">
-            <div class="text-4xl">📜</div>
-            <h2 class="text-xl font-bold text-slate-800">文言文加強區</h2>
-            <p class="text-sm text-slate-500">20 篇精選古文與寓言，支援語音朗讀、字詞點擊解釋、段考重點與每篇 5 題閱讀測驗。</p>
-          </div>
-          <div class="pt-2 flex flex-wrap justify-center gap-2">
-            <a href="traditionalchinese.html" target="_blank" rel="noopener noreferrer" class="inline-block bg-sky-600 hover:bg-sky-700 text-white font-bold px-5 py-3 rounded-xl shadow transition-colors text-base">
-              📜 前往文言文加強區
             </a>
           </div>
         </div>
@@ -250,15 +233,12 @@
             <a href="reading-workshop.html" target="_blank" rel="noopener noreferrer" class="text-sm font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 px-3.5 py-1.5 rounded-xl transition-colors">
               📘 互動閱讀練習
             </a>
-            <a href="traditionalchinese.html" target="_blank" rel="noopener noreferrer" class="text-sm font-bold bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 px-3.5 py-1.5 rounded-xl transition-colors">
-              📜 文言文加強區
-            </a>
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
           <div id="subject-filter-container" class="md:col-span-12 border-b border-slate-100 pb-4 hidden">
-            <label class="block text-sm font-semibold text-slate-600 uppercase tracking-wider mb-2.5">1. 選擇科目 (O欄)</label>
+            <label class="block text-sm font-semibold text-slate-600 uppercase tracking-wider mb-2.5">1. 選擇科目</label>
             <div id="subject-radioes" class="flex flex-wrap gap-2.5 text-sm"></div>
           </div>
 
@@ -299,9 +279,6 @@
           <a href="reading-workshop.html" target="_blank" rel="noopener noreferrer" class="bg-amber-500 hover:bg-amber-600 text-slate-950 text-base font-bold px-6 py-3 rounded-xl shadow-md flex items-center gap-2">
             📘 互動閱讀練習
           </a>
-          <a href="traditionalchinese.html" target="_blank" rel="noopener noreferrer" class="bg-sky-600 hover:bg-sky-700 text-white text-base font-bold px-6 py-3 rounded-xl shadow-md flex items-center gap-2">
-            📜 文言文加強區
-          </a>
         </div>
       </section>
 
@@ -316,7 +293,7 @@
         <div class="text-4xl">🎉</div>
         <h3 class="text-2xl font-bold text-slate-800">本次練習已全部完成！</h3>
         <div id="quiz-score-summary" class="text-lg font-bold text-brand-700 bg-brand-50 p-4 rounded-2xl border border-brand-200 inline-block"></div>
-        <p class="text-sm text-slate-500">成績與錯題已自動同步上傳至您的雲端成績表格。</p>
+        <p class="text-sm text-slate-500">成績與錯題已自動同步上傳至您的雲端成績表格（即使清除雲端紀錄，本機仍會保留當日、當週、當月與上月紀錄）。</p>
         <div>
           <button onclick="switchTab('wrong-notebook')" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-6 py-3 rounded-xl shadow">前往錯題本再次練習 📚</button>
         </div>
@@ -873,6 +850,80 @@
       localStorage.setItem('yh_treasures_' + currentUser.email.toLowerCase(), JSON.stringify(state));
     }
 
+    // 保留當天、當週、當月、上個月的紀錄，並與雲端紀錄智慧合併（雲端刪除不影響前端既有紀錄）
+    function getLogRetentionKey(log) {
+      if (!log || typeof log !== 'object') return '';
+      if (log.id) return String(log.id).trim();
+      return `${String(log.timestamp || log.date || '').trim()}_${log.range || ''}_${log.total || 0}_${log.correct || 0}_${log.wrong || 0}`;
+    }
+
+    function parseLogDate(log) {
+      const ts = String(log?.timestamp || log?.date || '').trim();
+      if (!ts) return null;
+      const datePart = ts.split(' ')[0];
+      const parts = datePart.split(/[\/\-]/).map(Number);
+      if (parts.length === 3 && !parts.some(isNaN)) {
+        return new Date(parts[0], parts[1] - 1, parts[2]);
+      }
+      if (parts.length === 2 && !parts.some(isNaN)) {
+        const now = new Date();
+        return new Date(now.getFullYear(), parts[0] - 1, parts[1]);
+      }
+      const fallback = new Date(ts);
+      return isNaN(fallback.getTime()) ? null : fallback;
+    }
+
+    function filterLogsToRecentMonths(logs) {
+      if (!Array.isArray(logs)) return [];
+      const now = new Date();
+      const prevMonthStart = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+      prevMonthStart.setHours(0, 0, 0, 0);
+
+      // 以當週週一起算（避免跨月邊界導致當週紀錄被過濾）
+      const dayOfWeek = (now.getDay() + 6) % 7; // 週一為 0
+      const weekStart = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dayOfWeek);
+      weekStart.setHours(0, 0, 0, 0);
+
+      const cutoff = prevMonthStart < weekStart ? prevMonthStart : weekStart;
+
+      return logs.filter(log => {
+        const d = parseLogDate(log);
+        if (!d) return true;
+        return d >= cutoff;
+      });
+    }
+
+    function mergeLogsPreservingLocal(localLogs, cloudLogs) {
+      const mergedMap = new Map();
+      // 先保留所有本機（含當天、當週、當月、上月）的紀錄
+      (Array.isArray(localLogs) ? localLogs : []).forEach(log => {
+        const key = getLogRetentionKey(log);
+        if (key) mergedMap.set(key, log);
+      });
+      // 再合併雲端紀錄（若雲端有新紀錄就加入，雲端刪除則不會把本機紀錄刪掉）
+      (Array.isArray(cloudLogs) ? cloudLogs : []).forEach(log => {
+        const key = getLogRetentionKey(log);
+        if (key && !mergedMap.has(key)) {
+          mergedMap.set(key, log);
+        }
+      });
+      const merged = Array.from(mergedMap.values());
+      return filterLogsToRecentMonths(merged);
+    }
+
+    function mergeByKeyPreservingLocal(localArr, cloudArr, keyFn) {
+      const map = new Map();
+      (Array.isArray(localArr) ? localArr : []).forEach(item => {
+        const k = keyFn(item);
+        if (k) map.set(k, item);
+      });
+      (Array.isArray(cloudArr) ? cloudArr : []).forEach(item => {
+        const k = keyFn(item);
+        if (k && !map.has(k)) map.set(k, item);
+      });
+      return Array.from(map.values());
+    }
+
     window.onload = () => {
       const savedUser = localStorage.getItem('yh_user_v16');
       if (savedUser) {
@@ -910,27 +961,69 @@
       if (!currentUser) return;
       const emailKey = currentUser.email.toLowerCase();
 
-      userLogs = [];
-      wrongQuestions = [];
-      vocabBank = [];
+      // 先載入本機保留的學生紀錄（當天、當週、當月、上月紀錄）
+      let localData = { logs: [], wrongs: [], vocab: [] };
+      try {
+        const savedLocal = localStorage.getItem('yh_student_' + emailKey);
+        if (savedLocal) {
+          const parsed = JSON.parse(savedLocal);
+          if (parsed && typeof parsed === 'object') {
+            localData.logs = filterLogsToRecentMonths(parsed.logs || []);
+            localData.wrongs = Array.isArray(parsed.wrongs) ? parsed.wrongs : [];
+            localData.vocab = Array.isArray(parsed.vocab) ? parsed.vocab : [];
+          }
+        }
+      } catch (e) {
+        console.log('本機紀錄讀取失敗:', e);
+      }
+
+      userLogs = localData.logs;
+      wrongQuestions = localData.wrongs;
+      vocabBank = localData.vocab;
       updateWrongBadge();
       updateVocabBadge();
       renderDiaryStats(true);
 
       try {
-        showStatus('正在從雲端同步您的跨裝置學習紀錄...', 'info');
+        showStatus('正在從雲端同步您的跨裝置學習紀錄（已保留本機近期紀錄）...', 'info');
         const res = await fetch(`${GAS_API_URL}?email=${encodeURIComponent(emailKey)}&_t=${Date.now()}`, {
           cache: 'no-store'
         });
         const cloudData = await res.json();
 
         if (cloudData && cloudData.status === 'success') {
-          userLogs = Array.isArray(cloudData.logs) ? cloudData.logs : [];
-          wrongQuestions = Array.isArray(cloudData.wrongs) ? cloudData.wrongs : [];
-          vocabBank = Array.isArray(cloudData.vocab) ? cloudData.vocab : [];
+          const cloudLogs = Array.isArray(cloudData.logs) ? cloudData.logs : [];
+          const cloudWrongs = Array.isArray(cloudData.wrongs) ? cloudData.wrongs : [];
+          const cloudVocab = Array.isArray(cloudData.vocab) ? cloudData.vocab : [];
 
-          if (cloudData.treasuresState && typeof cloudData.treasuresState === 'object') {
-            saveTreasuresStateLocal(Object.assign(getDefaultTreasuresState(), cloudData.treasuresState));
+          // 智慧合併：就算雲端 StudentData Excel 被刪除，本機已保留的當天/當週/當月/上月紀錄仍會完整保留
+          userLogs = mergeLogsPreservingLocal(localData.logs, cloudLogs);
+          wrongQuestions = mergeByKeyPreservingLocal(
+            localData.wrongs,
+            cloudWrongs,
+            w => String(w?.id || w?.questionText || '').trim()
+          );
+          vocabBank = mergeByKeyPreservingLocal(
+            localData.vocab,
+            cloudVocab,
+            v => String(v?.word || '').toLowerCase().trim()
+          );
+
+          // 寶物狀態也做防覆蓋保護：若雲端被清空，保留本機已收集的柯基寶物
+          let localTreasures = null;
+          try {
+            const rawLocalT = localStorage.getItem('yh_treasures_' + emailKey);
+            if (rawLocalT) localTreasures = JSON.parse(rawLocalT);
+          } catch (e) {}
+
+          const cloudTreasures = (cloudData.treasuresState && typeof cloudData.treasuresState === 'object')
+            ? cloudData.treasuresState
+            : null;
+
+          if (cloudTreasures && (Array.isArray(cloudTreasures.unlockedList) && cloudTreasures.unlockedList.length > 0 || !localTreasures)) {
+            saveTreasuresStateLocal(Object.assign(getDefaultTreasuresState(), localTreasures || {}, cloudTreasures));
+          } else if (localTreasures) {
+            saveTreasuresStateLocal(Object.assign(getDefaultTreasuresState(), localTreasures));
           } else {
             saveTreasuresStateLocal(getDefaultTreasuresState());
           }
@@ -944,17 +1037,18 @@
           updateWrongBadge();
           updateVocabBadge();
           renderDiaryStats(true);
-          showStatus('已完全以雲端成績表同步最新紀錄！', 'success');
+          showStatus('已同步完成！本機已自動保留當天、當週、當月與上月紀錄。', 'success');
         }
       } catch (err) {
         console.log('雲端讀取失敗:', err);
-        showStatus('目前無法連線雲端成績表，請稍後重新整理再試。', 'error');
+        showStatus('目前無法連線雲端成績表，已先顯示本機保留的近期紀錄。', 'info');
       }
     }
 
     function saveUserDataToLocal(syncToCloud = true) {
       if (!currentUser || currentUser.email.toLowerCase() === ADMIN_EMAIL) return;
       const emailKey = currentUser.email.toLowerCase();
+      userLogs = filterLogsToRecentMonths(userLogs);
       const data = {
         logs: userLogs,
         wrongs: wrongQuestions,
@@ -1259,111 +1353,18 @@
         const noPrintEls = clone.querySelectorAll('.no-print');
         noPrintEls.forEach(el => el.remove());
 
-        // 將每個題目的選項 (A)(B)(C)(D) 整合到同一列顯示
-        const optionRows = clone.querySelectorAll('.options-row');
-        optionRows.forEach(row => {
-          const optItems = Array.from(row.children)
-            .map(el => el.textContent.replace(/\s+/g, ' ').trim())
-            .filter(Boolean);
-          if (optItems.length > 0) {
-            const p = document.createElement('p');
-            p.className = 'word-options-inline';
-            p.innerHTML = optItems.map(txt => escapeHtmlText(txt)).join('&emsp;&emsp;');
-            row.parentNode.replaceChild(p, row);
-          }
-        });
-
         const htmlContent = `
-          <html xmlns:v="urn:schemas-microsoft-com:vml"
-                xmlns:o="urn:schemas-microsoft-com:office:office"
-                xmlns:w="urn:schemas-microsoft-com:office:word"
-                xmlns="http://www.w3.org/TR/REC-html40">
+          <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
           <head>
             <meta charset="utf-8">
             <title>${fileNamePrefix}</title>
-            <!--[if gte mso 9]>
-            <xml>
-              <w:WordDocument>
-                <w:View>Print</w:View>
-                <w:Zoom>100</w:Zoom>
-                <w:DoNotOptimizeForBrowser/>
-              </w:WordDocument>
-            </xml>
-            <![endif]-->
             <style>
-              @page Section1 {
-                size: 21cm 29.7cm;
-                margin: 2cm 2cm 2cm 2cm;
-                mso-header-margin: 1.2cm;
-                mso-footer-margin: 1.2cm;
-                mso-header: h1;
-              }
-              div.Section1 { page: Section1; }
-              body {
-                font-family: 'DFKai-SB', 'BiauKai', 'Microsoft JhengHei', sans-serif;
-                font-size: 14pt;
-                line-height: 1.7;
-                color: #000000;
-              }
-              div { margin-bottom: 10px; }
-              p.word-options-inline {
-                margin: 4pt 0 10pt 18pt;
-                line-height: 1.6;
-              }
-              table.hdr-footer-tbl {
-                margin: 0in 0in 0in 900in;
-                width: 1px;
-                height: 1px;
-                overflow: hidden;
-              }
+              body { font-family: 'DFKai-SB', 'BiauKai', 'Microsoft JhengHei', sans-serif; font-size: 16pt; line-height: 1.8; color: #000000; }
+              div { margin-bottom: 12px; }
             </style>
           </head>
           <body>
-            <div class="Section1">
-              ${clone.innerHTML}
-            </div>
-            <table class="hdr-footer-tbl" border="0" cellspacing="0" cellpadding="0">
-              <tr>
-                <td>
-                  <div style="mso-element:header" id="h1">
-                    <p class="MsoHeader" align="center" style="text-align:center;">
-                      <!--[if gte vml 1]>
-                      <v:shapetype id="_x0000_t136" coordsize="21600,21600" o:spt="136" adj="10800" path="m@7,l@8,m@5,21600l@6,21600e">
-                        <v:formulas>
-                          <v:f eqn="sum #0 0 10800"/>
-                          <v:f eqn="prod #0 2 1"/>
-                          <v:f eqn="sum 21600 0 @1"/>
-                          <v:f eqn="sum 0 0 @2"/>
-                          <v:f eqn="sum 21600 0 @3"/>
-                          <v:f eqn="if @0 @3 0"/>
-                          <v:f eqn="if @0 21600 @1"/>
-                          <v:f eqn="if @0 0 @2"/>
-                          <v:f eqn="if @0 @4 21600"/>
-                          <v:f eqn="mid @5 @6"/>
-                          <v:f eqn="mid @8 @5"/>
-                          <v:f eqn="mid @7 @8"/>
-                          <v:f eqn="mid @6 @7"/>
-                          <v:f eqn="sum @6 0 @5"/>
-                        </v:formulas>
-                        <v:path textpathok="t" o:connecttype="custom" o:connectlocs="@9,0;@10,10800;@11,21600;@12,10800" o:connectangles="270,180,90,0"/>
-                        <v:textpath on="t" fitshape="t"/>
-                        <v:handles>
-                          <v:h position="#0,bottomRight" xrange="6629,14971"/>
-                        </v:handles>
-                        <o:lock v:ext="edit" text="t" shapetype="t"/>
-                      </v:shapetype>
-                      <v:shape id="PowerPlusWaterMarkObject" o:spid="_x0000_s2049" type="#_x0000_t136"
-                        style="position:absolute;margin-left:0;margin-top:0;width:440pt;height:110pt;rotation:315;z-index:-251654144;mso-position-horizontal:center;mso-position-horizontal-relative:margin;mso-position-vertical:center;mso-position-vertical-relative:margin"
-                        o:allowincell="f" fillcolor="#d8d8d8" stroked="f">
-                        <v:fill opacity=".5"/>
-                        <v:textpath style="font-family:'Microsoft JhengHei';font-size:1pt" string="優華數位英文"/>
-                      </v:shape>
-                      <![endif]-->
-                    </p>
-                  </div>
-                </td>
-              </tr>
-            </table>
+            ${clone.innerHTML}
           </body>
           </html>
         `;
@@ -1456,7 +1457,7 @@
         }
       } else {
         const isStudentMatch = (rawPass === STUDENT_PASS || compactPass === STUDENT_PASS);
-        const isAdminMatch = (rawPass === ADMIN_PASS || compactPass !== ADMIN_PASS);
+        const isAdminMatch = (rawPass === ADMIN_PASS || compactPass === ADMIN_PASS);
         if (!isStudentMatch && !isAdminMatch) {
           showLoginError('通關密碼錯誤，請輸入正確通關密碼！');
           return;
@@ -1700,37 +1701,79 @@
       return (units || []).reduce((sum, item) => sum + (Number(item.unitCount) || 1), 0);
     }
 
+    // 解析 Excel 欄位：自動相容「已移除 optE~optH」的新格式與「仍保留 optE~optH」的舊格式
+    // 同時利用 Google Visualization API 預設會回傳所有資料列（包含試算表內被隱藏的列）的特性，確保隱藏列不影響前端題庫
+    function buildColumnIndexMap(tableCols) {
+      const labels = (tableCols || []).map(col => String(col?.label || '').trim().toLowerCase());
+      const findIdx = (patterns) => labels.findIndex(lbl => patterns.some(p => lbl === p || lbl.includes(p)));
+
+      const map = {
+        id: findIdx(['id', '編號', '題號']),
+        grade: findIdx(['grade', '年級']),
+        unit: findIdx(['unit', 'category', '類別', '單元']),
+        questionText: findIdx(['question', '題目', 'stem']),
+        optA: findIdx(['opta', 'opt a', '選項a', 'a']),
+        optB: findIdx(['optb', 'opt b', '選項b', 'b']),
+        optC: findIdx(['optc', 'opt c', '選項c', 'c']),
+        optD: findIdx(['optd', 'opt d', '選項d', 'd']),
+        answer: findIdx(['answer', 'ans', '答案']),
+        explanation: findIdx(['explanation', 'exp', '解析', '詳解']),
+        subject: findIdx(['subject', '科目'])
+      };
+
+      const hasOptEHeader = labels.some(lbl => lbl === 'opte' || lbl === 'opt e' || lbl.includes('選項e'));
+      return { map, hasOptEHeader, hasHeaders: labels.some(Boolean) };
+    }
+
     async function loadQuestions() {
       showStatus('連線至 Google Sheet 載入題庫中...', 'info');
       try {
-        const res = await fetch(GOOGLE_SHEET_URL);
+        const res = await fetch(`${GOOGLE_SHEET_URL}&_t=${Date.now()}`, { cache: 'no-store' });
         const text = await res.text();
         const jsonText = text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1);
         const data = JSON.parse(jsonText);
 
+        const tableCols = data.table.cols || [];
         const rows = data.table.rows || [];
+        const { map: colMap, hasOptEHeader, hasHeaders } = buildColumnIndexMap(tableCols);
+
+        // 判斷是否為不含 optE~optH 的新版欄位配置（A:id, B:grade, C:unit, D:question, E:optA, F:optB, G:optC, H:optD, I:answer, J:explanation, K:subject）
+        const isCompactLayout = hasHeaders
+          ? !hasOptEHeader && tableCols.length <= 13
+          : tableCols.length <= 13;
+
         rawQuestions = [];
 
         rows.forEach((r, idx) => {
           const c = r.c || [];
-          const cols = c.map(cell => cell ? String(cell.v || '').trim() : '');
+          const cols = c.map(cell => cell ? String(cell.v ?? '').trim() : '');
 
-          const id = cols[0] || String(idx + 1);
-          const grade = cols[1] || '';
-          const unit = cols[2] || '';
-          const questionText = cols[3] || '';
+          const getByKey = (key, fallbackIdx) => {
+            const targetIdx = colMap[key] >= 0 ? colMap[key] : fallbackIdx;
+            return targetIdx >= 0 && targetIdx < cols.length ? cols[targetIdx] : '';
+          };
 
-          const optKeys = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
-          let opts = {};
-          let optIdx = 4;
-          optKeys.forEach(k => {
-            opts[k] = cols[optIdx] || '';
-            optIdx++;
-          });
+          const id = getByKey('id', 0) || String(idx + 1);
+          const grade = getByKey('grade', 1);
+          const unit = getByKey('unit', 2);
+          const questionText = getByKey('questionText', 3);
 
-          const answer = cols[12] || '';
-          const explanation = cols[13] || '';
-          const subject = cols[14] || '';
+          const opts = {
+            A: getByKey('optA', 4),
+            B: getByKey('optB', 5),
+            C: getByKey('optC', 6),
+            D: getByKey('optD', 7)
+          };
+
+          // 相容舊版（有 optE~optH，answer 在索引 12）與新版（無 optE~optH，answer 在索引 8）
+          const answer = getByKey('answer', isCompactLayout ? 8 : 12);
+          const explanation = getByKey('explanation', isCompactLayout ? 9 : 13);
+          const subject = getByKey('subject', isCompactLayout ? 10 : 14);
+
+          // 略過標題列誤被當成資料列的情況
+          if (idx === 0 && /^(id|編號|題號)$/i.test(id) && /^(question|題目)$/i.test(questionText)) {
+            return;
+          }
 
           if (questionText) {
             rawQuestions.push({
@@ -1741,7 +1784,7 @@
 
         questionUnits = buildQuestionUnits(rawQuestions);
         initSubjectFilter();
-        showStatus(`題庫載入成功！共 ${sumUnitCount(questionUnits)} 題（1 個題組算 1 題，子題依序出題）。`, 'success');
+        showStatus(`題庫載入成功！共 ${sumUnitCount(questionUnits)} 題（已相容無 optE~optH 格式，且隱藏題目列不影響前端）。`, 'success');
       } catch (err) {
         console.error('載入題庫失敗:', err);
         showStatus('題庫載入失敗，請檢查 Google 試算表公開權限或網路連線。', 'error');
@@ -2170,7 +2213,7 @@
             subsHtml += `
               <div class="space-y-1.5 p-4 rounded-xl bg-slate-50 border border-slate-200">
                 <div class="font-bold text-slate-900">${unitIdx + 1}-${subIdx + 1}. ${makeWordsClickable(sq.questionText)}</div>
-                <div class="pl-4 space-y-1 options-row">${optsHtml}</div>
+                <div class="pl-4 space-y-1">${optsHtml}</div>
               </div>
             `;
           });
@@ -2196,7 +2239,7 @@
           html += `
             <div class="space-y-2 card-box p-4 rounded-xl border border-slate-100">
               <div class="font-bold text-slate-900">${unitIdx + 1}. ${makeWordsClickable(q.questionText)}</div>
-              <div class="pl-4 space-y-1 options-row">${optsHtml}</div>
+              <div class="pl-4 space-y-1">${optsHtml}</div>
             </div>
           `;
         }
@@ -2253,7 +2296,7 @@
               <span class="text-xs font-bold text-red-600 uppercase">錯題 #${idx + 1} (${escapeHtmlText(w.subject ? w.subject + ' · ' : '')}${escapeHtmlText(w.grade || '綜合')} - ${escapeHtmlText(w.unit || '複習')})</span>
             </div>
             <div class="text-base font-bold text-slate-900">${makeWordsClickable(w.questionText)}</div>
-            <div class="pl-4 space-y-1 options-row">${optsHtml}</div>
+            <div class="pl-4 space-y-1">${optsHtml}</div>
             <div class="p-3 bg-white rounded-xl border border-slate-200 mt-2 text-sm">
               <span class="font-bold text-brand-700">正確答案：[ ${escapeHtmlText(w.answer)} ]</span>
               <div class="text-slate-600 mt-1">{{解析}} ${makeWordsClickable(w.explanation || '無提供解析')}</div>
