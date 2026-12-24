@@ -107,8 +107,8 @@
       <div class="flex flex-wrap items-center gap-3 sm:gap-4">
         <span id="user-status" class="text-sm bg-brand-700 px-3.5 py-1.5 rounded-full font-medium">未登入</span>
         <button id="nav-home-btn" onclick="switchTab('quiz')" class="text-sm font-bold hover:underline">主頁測驗</button>
-        <a href="reading-workshop.html" target="_blank" rel="noopener noreferrer" class="text-sm font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 px-3 py-1 rounded-full shadow-sm transition-colors">
-          互動閱讀練習
+        <a href="https://chenstella1.github.io/wordpractice/" target="_blank" rel="noopener noreferrer" class="text-sm font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 px-3 py-1 rounded-full shadow-sm transition-colors">
+          單字訓練平台
         </a>
         <button id="nav-vocab-btn" onclick="switchTab('vocab-bank')" class="text-sm font-bold hover:underline">我的單字庫 <span id="vocab-count-badge" class="bg-amber-400 text-slate-900 px-1.5 py-0.2 rounded-full text-xs">0</span></button>
         <button onclick="logout()" class="text-sm text-brand-100 hover:text-white underline">登出</button>
@@ -135,16 +135,15 @@
           </div>
         </div>
 
-        <!-- 互動閱讀練習管理介面卡片 -->
         <div class="bg-white p-7 rounded-3xl shadow-sm border-2 border-amber-300 text-center space-y-3 flex flex-col justify-between">
           <div class="space-y-3">
-            <div class="text-4xl">📘</div>
-            <h2 class="text-xl font-bold text-slate-800">互動閱讀練習管理介面</h2>
-            <p class="text-sm text-slate-500">上傳 PDF、Word (.docx) 或 JPG/PNG 圖片辨識，快速生成點字句查小字典、上原文下翻譯與自動選擇題練習頁。</p>
+            <div class="text-4xl">🔤</div>
+            <h2 class="text-xl font-bold text-slate-800">單字訓練平台</h2>
+            <p class="text-sm text-slate-500">前往外部單字訓練平台進行單字強化練習。</p>
           </div>
           <div class="pt-2 flex flex-wrap justify-center gap-2">
-            <a href="reading-workshop.html" target="_blank" rel="noopener noreferrer" class="inline-block bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-5 py-3 rounded-xl shadow transition-colors text-base">
-              🚀 開啟互動閱讀練習管理介面
+            <a href="https://chenstella1.github.io/wordpractice/" target="_blank" rel="noopener noreferrer" class="inline-block bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-5 py-3 rounded-xl shadow transition-colors text-base">
+              🚀 開啟單字訓練平台
             </a>
           </div>
         </div>
@@ -229,11 +228,7 @@
             <span>題目選擇與過濾條件</span>
             <button onclick="loadQuestions()" class="text-sm font-normal text-brand-600 hover:underline">🔄 重新同步 Google Sheet 題庫</button>
           </h2>
-          <div class="flex flex-wrap items-center gap-2">
-            <a href="reading-workshop.html" target="_blank" rel="noopener noreferrer" class="text-sm font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 px-3.5 py-1.5 rounded-xl transition-colors">
-              📘 互動閱讀練習
-            </a>
-          </div>
+
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
@@ -276,9 +271,7 @@
           <button onclick="startQuiz('print')" class="bg-slate-800 hover:bg-slate-900 text-white text-base font-bold px-6 py-3 rounded-xl shadow-md flex items-center gap-2">
             🖨️ 生成可列印試卷及答案解析 (列印/Word/JPG)
           </button>
-          <a href="reading-workshop.html" target="_blank" rel="noopener noreferrer" class="bg-amber-500 hover:bg-amber-600 text-slate-950 text-base font-bold px-6 py-3 rounded-xl shadow-md flex items-center gap-2">
-            📘 互動閱讀練習
-          </a>
+
         </div>
       </section>
 
@@ -1725,69 +1718,116 @@
       return { map, hasOptEHeader, hasHeaders: labels.some(Boolean) };
     }
 
+    const QUESTIONS_CACHE_KEY = 'yh_questions_snapshot_v1';
+
+    function parseQuestionsFromMatrix(matrix, tableCols = []) {
+      const { map: colMap, hasOptEHeader, hasHeaders } = buildColumnIndexMap(tableCols);
+      const colCount = tableCols.length || (matrix[0]?.length || 0);
+      const isCompactLayout = hasHeaders
+        ? !hasOptEHeader && colCount <= 13
+        : colCount <= 13;
+
+      const parsed = [];
+      matrix.forEach((cols, idx) => {
+        const getByKey = (key, fallbackIdx) => {
+          const targetIdx = colMap[key] >= 0 ? colMap[key] : fallbackIdx;
+          return targetIdx >= 0 && targetIdx < cols.length ? String(cols[targetIdx] ?? '').trim() : '';
+        };
+
+        const id = getByKey('id', 0) || String(idx + 1);
+        const grade = getByKey('grade', 1);
+        const unit = getByKey('unit', 2);
+        const questionText = getByKey('questionText', 3);
+
+        const opts = {
+          A: getByKey('optA', 4),
+          B: getByKey('optB', 5),
+          C: getByKey('optC', 6),
+          D: getByKey('optD', 7)
+        };
+
+        const answer = getByKey('answer', isCompactLayout ? 8 : 12);
+        const explanation = getByKey('explanation', isCompactLayout ? 9 : 13);
+        const subject = getByKey('subject', isCompactLayout ? 10 : 14);
+
+        if (idx === 0 && /^(id|編號|題號)$/i.test(id) && /^(question|題目)$/i.test(questionText)) {
+          return;
+        }
+
+        if (questionText) {
+          parsed.push({ id, grade, unit, questionText, opts, answer, explanation, subject });
+        }
+      });
+      return parsed;
+    }
+
+    function mergeQuestionsWithSnapshot(liveQuestions, snapshotQuestions) {
+      const map = new Map();
+      // 先放快照（包含先前曾載入但現在在 Sheets 中被隱藏、導致 gviz 漏抓的題目）
+      (Array.isArray(snapshotQuestions) ? snapshotQuestions : []).forEach(q => {
+        const key = `${String(q.id || '').trim()}||${String(q.questionText || '').trim()}`;
+        if (q.questionText) map.set(key, q);
+      });
+      // 再用最新載入的題目覆蓋更新
+      (Array.isArray(liveQuestions) ? liveQuestions : []).forEach(q => {
+        const key = `${String(q.id || '').trim()}||${String(q.questionText || '').trim()}`;
+        if (q.questionText) map.set(key, q);
+      });
+      return Array.from(map.values());
+    }
+
     async function loadQuestions() {
       showStatus('連線至 Google Sheet 載入題庫中...', 'info');
+      let snapshotQuestions = [];
       try {
-        const res = await fetch(`${GOOGLE_SHEET_URL}&_t=${Date.now()}`, { cache: 'no-store' });
-        const text = await res.text();
-        const jsonText = text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1);
-        const data = JSON.parse(jsonText);
+        const savedSnap = localStorage.getItem(QUESTIONS_CACHE_KEY);
+        if (savedSnap) snapshotQuestions = JSON.parse(savedSnap) || [];
+      } catch (e) {}
 
-        const tableCols = data.table.cols || [];
-        const rows = data.table.rows || [];
-        const { map: colMap, hasOptEHeader, hasHeaders } = buildColumnIndexMap(tableCols);
-
-        // 判斷是否為不含 optE~optH 的新版欄位配置（A:id, B:grade, C:unit, D:question, E:optA, F:optB, G:optC, H:optD, I:answer, J:explanation, K:subject）
-        const isCompactLayout = hasHeaders
-          ? !hasOptEHeader && tableCols.length <= 13
-          : tableCols.length <= 13;
-
-        rawQuestions = [];
-
-        rows.forEach((r, idx) => {
-          const c = r.c || [];
-          const cols = c.map(cell => cell ? String(cell.v ?? '').trim() : '');
-
-          const getByKey = (key, fallbackIdx) => {
-            const targetIdx = colMap[key] >= 0 ? colMap[key] : fallbackIdx;
-            return targetIdx >= 0 && targetIdx < cols.length ? cols[targetIdx] : '';
-          };
-
-          const id = getByKey('id', 0) || String(idx + 1);
-          const grade = getByKey('grade', 1);
-          const unit = getByKey('unit', 2);
-          const questionText = getByKey('questionText', 3);
-
-          const opts = {
-            A: getByKey('optA', 4),
-            B: getByKey('optB', 5),
-            C: getByKey('optC', 6),
-            D: getByKey('optD', 7)
-          };
-
-          // 相容舊版（有 optE~optH，answer 在索引 12）與新版（無 optE~optH，answer 在索引 8）
-          const answer = getByKey('answer', isCompactLayout ? 8 : 12);
-          const explanation = getByKey('explanation', isCompactLayout ? 9 : 13);
-          const subject = getByKey('subject', isCompactLayout ? 10 : 14);
-
-          // 略過標題列誤被當成資料列的情況
-          if (idx === 0 && /^(id|編號|題號)$/i.test(id) && /^(question|題目)$/i.test(questionText)) {
-            return;
+      try {
+        // 優先嘗試透過 GAS 取得包含「隱藏列」的完整題庫（若 GAS 有支援 action=getQuestions）
+        let gasLoaded = false;
+        try {
+          const gasRes = await fetch(`${GAS_API_URL}?action=getQuestions&_t=${Date.now()}`, { cache: 'no-store' });
+          const gasJson = await gasRes.json();
+          if (gasJson && gasJson.status === 'success' && Array.isArray(gasJson.questions) && gasJson.questions.length > 0) {
+            rawQuestions = gasJson.questions;
+            gasLoaded = true;
           }
+        } catch (e) {}
 
-          if (questionText) {
-            rawQuestions.push({
-              id, grade, unit, questionText, opts, answer, explanation, subject
-            });
-          }
-        });
+        if (!gasLoaded) {
+          const res = await fetch(`${GOOGLE_SHEET_URL}&_t=${Date.now()}`, { cache: 'no-store' });
+          const text = await res.text();
+          const jsonText = text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1);
+          const data = JSON.parse(jsonText);
+
+          const tableCols = data.table.cols || [];
+          const rows = data.table.rows || [];
+          const matrix = rows.map(r => (r.c || []).map(cell => cell ? String(cell.v ?? '').trim() : ''));
+          const liveQuestions = parseQuestionsFromMatrix(matrix, tableCols);
+
+          // gviz 會跳過 Google Sheets 隱藏列：與本機快照合併，避免隱藏列從前台消失
+          rawQuestions = mergeQuestionsWithSnapshot(liveQuestions, snapshotQuestions);
+        }
+
+        try {
+          localStorage.setItem(QUESTIONS_CACHE_KEY, JSON.stringify(rawQuestions));
+        } catch (e) {}
 
         questionUnits = buildQuestionUnits(rawQuestions);
         initSubjectFilter();
-        showStatus(`題庫載入成功！共 ${sumUnitCount(questionUnits)} 題（已相容無 optE~optH 格式，且隱藏題目列不影響前端）。`, 'success');
+        showStatus(`題庫載入成功！共 ${sumUnitCount(questionUnits)} 題（已相容無 optE~optH 格式；隱藏列已透過快照/GAS 保留）。`, 'success');
       } catch (err) {
         console.error('載入題庫失敗:', err);
-        showStatus('題庫載入失敗，請檢查 Google 試算表公開權限或網路連線。', 'error');
+        if (snapshotQuestions.length > 0) {
+          rawQuestions = snapshotQuestions;
+          questionUnits = buildQuestionUnits(rawQuestions);
+          initSubjectFilter();
+          showStatus(`無法連線試算表，已載入本機題庫快照共 ${sumUnitCount(questionUnits)} 題。`, 'info');
+        } else {
+          showStatus('題庫載入失敗，請檢查 Google 試算表公開權限或網路連線。', 'error');
+        }
       }
     }
 
