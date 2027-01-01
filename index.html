@@ -68,12 +68,12 @@
     <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-8 border-4 border-amber-300 text-center space-y-5 relative overflow-hidden">
       <div class="space-y-1 relative">
         <span class="inline-block bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1 rounded-full tracking-wider">🎉 累積答對達標獎勵</span>
-        <h3 class="text-2xl font-black text-slate-800 pt-1">恭喜獲得 1 月新春柯基！</h3>
+        <h3 class="text-2xl font-black text-slate-800 pt-1">解鎖世界可愛杯子！</h3>
       </div>
       <div id="unlocked-treasures-showcase" class="flex flex-wrap justify-center gap-3 py-2 relative"></div>
-      <p class="text-sm text-slate-500 relative">已自動收進您的「本月寶物區」與「歷月收藏」，繼續刷題收集全套 12 款新春柯基吧！</p>
+      <p class="text-sm text-slate-500 relative">已自動收進您的「本月杯子收藏」與「歷月收藏」，繼續刷題收集全套 12 款世界杯子吧！</p>
       <button onclick="closeTreasureModal()" class="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold py-3.5 rounded-2xl shadow-lg transition-all text-base relative">
-        太棒了，收下柯基！ 🧧🐶
+        太棒了，收進杯櫃！ ☕✨
       </button>
     </div>
   </div>
@@ -144,8 +144,8 @@
     <div id="tab-quiz" class="space-y-6">
       <section class="bg-white p-6 rounded-3xl shadow-sm border border-brand-200 no-print space-y-4">
         <div class="flex justify-between items-center border-b border-slate-100 pb-3">
-          <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2"><span>🔥 [練功日記] 戰力與柯基寶物面板</span></h3>
-          <span id="diary-month-badge" class="bg-brand-100 text-brand-700 text-sm px-3 py-1 rounded-full font-bold">本月紀錄</span>
+          <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2"><span>🔥 [練功日記] 戰力與世界杯櫃面板</span></h3>
+          <span id="diary-month-badge" class="bg-brand-100 text-brand-700 text-sm px-3 py-1 rounded-full font-bold">2027年1月</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
@@ -153,22 +153,22 @@
             <div id="diary-correct-unique" class="text-2xl font-black text-brand-700 mt-1">0 題</div>
           </div>
           <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200">
-            <div class="text-xs text-amber-700 font-semibold uppercase">目前柯基寶物解鎖進度</div>
-            <div id="diary-level-badge" class="text-xl font-black text-amber-800 mt-1">🧧 累積 0 題</div>
-            <div class="text-[11px] text-amber-600 mt-1 font-medium">累積答對滿 50 題隨機解鎖第一款新春柯基（累進解鎖 12 款開運柯基）</div>
+            <div class="text-xs text-amber-700 font-semibold uppercase">目前世界杯櫃解鎖進度</div>
+            <div id="diary-level-badge" class="text-xl font-black text-amber-800 mt-1">☕ 累積 0 題</div>
+            <div class="text-[11px] text-amber-600 mt-1 font-medium">累積答對滿 50 題隨機解鎖 1 款世界可愛杯子（共 12 款）</div>
           </div>
         </div>
         <div class="pt-4 border-t border-slate-100 space-y-5">
           <div>
             <h4 class="text-sm font-bold text-slate-800 mb-2 flex items-center justify-between">
-              <span>🧧 1 月新春寶物區 (每滿 50 題隨機解鎖 1 款，共 12 款開運柯基)</span>
+              <span>🌍 2027 年世界可愛杯子收藏 (每滿 50 題隨機解鎖 1 款，共 12 款)</span>
               <span id="month-treasure-count" class="text-xs text-brand-600 font-normal">已收集 0 / 12</span>
             </h4>
             <div id="month-treasure-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5"></div>
           </div>
           <div>
             <h4 class="text-sm font-bold text-slate-800 mb-2 flex items-center justify-between">
-              <span>📅 歷月可愛圖收藏 (保留過去幾個月紀錄，例如 11 月、12 月拿到幾款)</span>
+              <span>📅 歷月可愛圖收藏 (保留過去幾個月紀錄)</span>
               <span id="history-month-summary" class="text-xs text-slate-500 font-normal">尚無歷史月份</span>
             </h4>
             <div id="history-treasure-months" class="space-y-2.5"></div>
@@ -297,40 +297,30 @@
 
   <script>
     const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwMdxHLGds4h1ZliXWFY_yLby8S1N-7BOcBLGm3a29wV-vnc40E-90OY1B2Vgl4St3D/exec';
-    const SNAPSHOT_KEY = 'yh_questions_snapshot_v22';
+    const SNAPSHOT_KEY = 'yh_questions_snapshot_v23';
     const ADMIN_EMAIL = 'yhstella2@gmail.com';
     const ADMIN_PASS = 'a18177300';
     const STUDENT_PASS = '1155665';
 
-    // 2027 年 1 月新春開運柯基（12 款）
-    const TREASURES_BY_MONTH = {
-      "2027-01": [
-        { id: 1, name: "紅包迎春柯基", icon: "🧧🐶" },
-        { id: 2, name: "財神小短柯", icon: "🪙🐕" },
-        { id: 3, name: "金元寶柯基", icon: "🧈🐶" },
-        { id: 4, name: "舞獅開運柯基", icon: "🦁🐕" },
-        { id: 5, name: "燈籠祈願柯基", icon: "🏮🐶" },
-        { id: 6, name: "春聯福氣柯基", icon: "📜🐕" },
-        { id: 7, name: "橘子大吉柯基", icon: "🍊🐶" },
-        { id: 8, name: "湯圓團圓柯基", icon: "🥣🐕" },
-        { id: 9, name: "煙火跨年柯基", icon: "🎆🐶" },
-        { id: 10, name: "梅花報喜柯基", icon: "🌸🐕" },
-        { id: 11, name: "招財貓耳柯基", icon: "🎐🐶" },
-        { id: 12, name: "新春皇帝柯基", icon: "👑🧧" }
-      ]
-    };
-
-    const DEFAULT_TREASURES = [
-      { id: 1, name: "吐司柯基", icon: "🍞🐶" }, { id: 2, name: "蜜桃小屁屁柯基", icon: "🍑🐕" },
-      { id: 3, name: "肉肉腿小短柯", icon: "🐾🐶" }, { id: 4, name: "太陽花柯基", icon: "🌻🐕" },
-      { id: 5, name: "草莓奶昔柯基", icon: "🍓🐶" }, { id: 6, name: "睡覺捲捲柯基", icon: "💤🐕" },
-      { id: 7, name: "圍巾暖暖柯基", icon: "🧣🐶" }, { id: 8, name: "飛耳奔跑柯基", icon: "🍃🐕" },
-      { id: 9, name: "甜甜圈柯基", icon: "🍩🐶" }, { id: 10, name: "星星眼柯基", icon: "✨🐕" },
-      { id: 11, name: "抹茶糰子柯基", icon: "🍡🐶" }, { id: 12, name: "皇冠柯基王子", icon: "👑🐕" }
+    // 2027 年世界各國的可愛杯子（12 款）
+    const WORLD_CUPS_2027 = [
+      { id: 1, name: "台灣珍珠奶茶杯", icon: "🧋🇹🇼" },
+      { id: 2, name: "日本抹茶陶碗杯", icon: "🍵🇯🇵" },
+      { id: 3, name: "土耳其彩繪咖啡杯", icon: "☕🇹🇷" },
+      { id: 4, name: "英國骨瓷下午茶杯", icon: "🫖🇬🇧" },
+      { id: 5, name: "義大利濃縮瓷杯", icon: "🤎🇮🇹" },
+      { id: 6, name: "法國蕾絲法式杯", icon: "🥐🇫🇷" },
+      { id: 7, name: "韓國熊熊玻璃杯", icon: "🧸🇰🇷" },
+      { id: 8, name: "墨西哥陶土馬克杯", icon: "🌵🇲🇽" },
+      { id: 9, name: "瑞士木雕熱可可杯", icon: "🏔️🇨🇭" },
+      { id: 10, name: "摩洛哥薄荷茶壺杯", icon: "🕌🇲🇦" },
+      { id: 11, name: "泰國椰子吸管杯", icon: "🥥🇹🇭" },
+      { id: 12, name: "北歐極光保溫杯", icon: "🌌🇸🇪" }
     ];
 
     function getMonthTreasures(monthKey) {
-      return TREASURES_BY_MONTH[monthKey] || DEFAULT_TREASURES;
+      if (monthKey.startsWith('2027-')) return WORLD_CUPS_2027;
+      return WORLD_CUPS_2027;
     }
 
     const zhLookupCache = new Map();
@@ -427,7 +417,7 @@
       if (email !== ADMIN_EMAIL && pass !== STUDENT_PASS && pass !== ADMIN_PASS) { errBox.textContent = '通關密碼錯誤'; errBox.classList.remove('hidden'); return; }
       currentUser = { email };
       sessionLoginTime = new Date().toLocaleString('zh-TW', { hour12: false });
-      localStorage.setItem('yh_user_v22', JSON.stringify(currentUser));
+      localStorage.setItem('yh_user_v23', JSON.stringify(currentUser));
       document.getElementById('login-modal').classList.add('hidden');
       document.getElementById('user-status').innerText = `👤 ${email}`;
       if (email === ADMIN_EMAIL) {
@@ -439,7 +429,7 @@
       }
     }
 
-    function logout() { localStorage.removeItem('yh_user_v22'); location.reload(); }
+    function logout() { localStorage.removeItem('yh_user_v23'); location.reload(); }
 
     function loadLocalUserData() {
       const saved = JSON.parse(localStorage.getItem('yh_student_' + currentUser.email) || 'null');
@@ -660,7 +650,7 @@
       const now = new Date();
       const curMonth = getMonthKey(now);
       const monthTreasures = getMonthTreasures(curMonth);
-      document.getElementById('diary-month-badge').innerText = `本月 (${now.getFullYear()}年${now.getMonth() + 1}月)`;
+      document.getElementById('diary-month-badge').innerText = `${now.getFullYear()}年${now.getMonth() + 1}月`;
 
       const totalCorrect = userLogs.reduce((s, l) => s + (l.correctItems?.length || l.correct || 0), 0);
       const curMonthCorrect = userLogs
@@ -668,7 +658,7 @@
         .reduce((s, l) => s + (l.correctItems?.length || l.correct || 0), 0);
 
       document.getElementById('diary-correct-unique').innerText = `${totalCorrect} 題`;
-      document.getElementById('diary-level-badge').innerText = `🧧 本月累積答對 ${curMonthCorrect} 題（歷史 ${totalCorrect} 題）`;
+      document.getElementById('diary-level-badge').innerText = `☕ 本月累積答對 ${curMonthCorrect} 題（歷史 ${totalCorrect} 題）`;
 
       const key = 'yh_treasures_v2_' + currentUser.email;
       const state = JSON.parse(localStorage.getItem(key) || '{"byMonth":{}}');
@@ -701,7 +691,7 @@
       const historySummary = document.getElementById('history-month-summary');
       if (!pastMonths.length) {
         historySummary.innerText = '尚無歷史月份';
-        historyBox.innerHTML = '<div class="text-xs text-slate-400 bg-slate-50 p-3 rounded-xl border border-slate-100">過去幾個月拿到的可愛柯基會保留在這裡。</div>';
+        historyBox.innerHTML = '<div class="text-xs text-slate-400 bg-slate-50 p-3 rounded-xl border border-slate-100">過去幾個月拿到的可愛圖會保留在這裡。</div>';
       } else {
         historySummary.innerText = `共 ${pastMonths.length} 個歷史月份`;
         historyBox.innerHTML = pastMonths.map(m => {
@@ -767,7 +757,7 @@
     }
 
     window.onload = () => {
-      const u = JSON.parse(localStorage.getItem('yh_user_v22') || 'null');
+      const u = JSON.parse(localStorage.getItem('yh_user_v23') || 'null');
       if (u?.email) {
         currentUser = u;
         sessionLoginTime = new Date().toLocaleString('zh-TW', { hour12: false });
